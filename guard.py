@@ -92,6 +92,17 @@ def main():
     old = [a for a, t in h['missing'].items() if (NOW - datetime.datetime.fromisoformat(t)).total_seconds() > 3 * 3600]
     if old: msgs.append(f'ВНИМАНИЕ в файле, но не активны на Авито дольше 3 ч ({len(old)}): ' + ', '.join(sorted(old)[:15]))
 
+    # 4б. 01.12: позиции с аккаунтов коллеги — автостоп, если Авито их не пропускает (дубли)
+    stc = rbmw.load_state()
+    dup_bad = sorted(a for a in set(old) | set(h['errors']) if stc['items'].get(a, {}).get('dup'))
+    if dup_bad:
+        msgs.append(f"ВНИМАНИЕ позиции с аккаунтов коллеги не прошли Авито ({len(dup_bad)}): " + ', '.join(dup_bad[:15]))
+    if len(dup_bad) >= 2 and rbmw.CFG.get('colleague', {}).get('enabled'):
+        c = json.load(open(rbmw.P('config.json'), encoding='utf-8')); c['colleague']['enabled'] = False
+        c['colleague']['stopped'] = NOW.isoformat(timespec='minutes')
+        json.dump(c, open(rbmw.P('config.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        msgs.append('ВНИМАНИЕ АВТОСТОП: новые позиции коллеги больше не добавляются, пока не разберёмся (config.json → colleague.enabled)')
+
     # 5. утренняя самопроверка
     if NOW.hour == 9:
         adv = A.advance()

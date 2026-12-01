@@ -150,6 +150,32 @@ def make_title(r):
     t = text.add_bodies(t, comp)
     return re.sub(r' (цвет .+?) (20[12]\d)$', r' \2 \1', t)   # год перед цветом
 
+def dup_title(r):
+    """01.12: позиция стоит и у коллеги — заголовок должен отличаться: «<деталь> оригинал BMW …», кузова в обратном порядке."""
+    t = make_title(r)
+    w = t.split(); bi = w.index('BMW') if 'BMW' in w else None
+    if bi is None: return text.fit50(t, 'оригинал')
+    head, tail = w[:bi], w[bi + 1:]
+    codes = [x for x in tail if re.fullmatch(r'[EFGIU]\d\d', x)]
+    if len(codes) > 1:                                   # первый кузов (донор) остаётся первым, остальные — в обратном порядке
+        pos = [k for k, x in enumerate(tail) if re.fullmatch(r'[EFGIU]\d\d', x)][1:]
+        for k, x in zip(pos, reversed([tail[k] for k in pos])): tail[k] = x
+    new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+    while len(new) > 50:
+        idx = [k for k, x in enumerate(tail) if re.fullmatch(r'[EFGIU]\d\d|20[12]\d|LCI', x)]
+        if len(idx) <= 1: break
+        tail.pop(idx[-1]); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+    while len(new) > 50 and 'цвет' in tail and tail[-1] != 'цвет' and not re.fullmatch(r'\w{3}', tail[-1]):   # «цвет 475 черный» → «цвет 475»
+        tail.pop(); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+    while len(new) > 50 and any(re.fullmatch(r'20[12]\d', x) for x in tail):                              # и год, если всё ещё длинно
+        tail.remove(next(x for x in tail if re.fullmatch(r'20[12]\d', x))); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+    if len(new) > 50:                                   # длинные названия деталей: убрать модель (M5, X5), кузов остаётся
+        fc = next((k for k, x in enumerate(tail) if re.fullmatch(r'[EFGIU]\d\d', x)), None)
+        if fc: tail = tail[fc:]
+        new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+        while len(new) > 50 and len(tail) > 1: tail.pop(); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+    return new if len(new) <= 50 else text.fit50(t, 'оригинал')
+
 def esc(t): return html.escape(t, quote=False)
 
 POLICY_HTML = text.POLICY
@@ -350,17 +376,22 @@ def delivery(title):
     return None
 
 # ---------------- фото ----------------
-def photo_params(art, k):
+def photo_params(art, k, dup=False):
     rnd = random.Random(int(hashlib.md5(f'{art}-{k}'.encode()).hexdigest(), 16))
+    if dup:   # 01.12: позиция стоит и у коллеги — фото должны заметно отличаться от его обработки
+        ang = rnd.uniform(2.0, 3.0) * rnd.choice((-1, 1))
+        return dict(angle=ang, crop=[rnd.uniform(0.06, 0.10) for _ in range(4)],
+                    bright=rnd.uniform(1.08, 1.12), contrast=rnd.uniform(1.08, 1.12), color=rnd.uniform(1.04, 1.08))
     ang = rnd.uniform(0.8, 1.3) * rnd.choice((-1, 1))
     return dict(angle=ang, crop=[rnd.uniform(0.03, 0.04) for _ in range(4)],
                 bright=rnd.uniform(1.05, 1.07), contrast=rnd.uniform(1.05, 1.07), color=rnd.uniform(0.99, 1.03))
 
-def process_image(raw, art, k, max_side=1280):
+def process_image(raw, art, k, max_side=1280, dup=False):
     from PIL import Image, ImageEnhance, ImageOps
     import math
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
-    p = photo_params(art, k)
+    p = photo_params(art, k, dup)
+    if dup: max_side = 1200
     w, h = im.size
     im = im.rotate(p['angle'], resample=Image.BICUBIC, expand=False, fillcolor=(255, 255, 255))
     t = math.sin(math.radians(abs(p['angle'])))
@@ -426,13 +457,20 @@ def cmd_sync(args):
     print(f'продано {len(sold)}, цен изменено {len(price)}')
     save_state(st)
 
-def eligible(cur, st):
-    excl = set(str(x) for x in json.load(open(P('data', 'exclude_colleague.json'))))
+def colleague_set():
+    return set(str(x) for x in json.load(open(P('data', 'exclude_colleague.json'))))
+
+def eligible(cur, st, colleague=False):
+    # colleague=True — позиции, которые стоят на аккаунтах коллеги (01.12: по решению владельца берём их,
+    # но с другим заголовком и сильнее изменёнными фото — см. dup_title(), photo_params())
+    coll = colleague_set()
+    excl = set() if colleague else set(coll)
     excl |= set(str(x) for x in CFG.get('exclude_articles', []))
     used_oem = {norm(i['oem']) for i in st['items'].values() if i.get('oem')}
     out = []
     for a, r in cur.items():
         if a in st['items'] or a in excl: continue
+        if colleague and a not in coll: continue
         if r['Статус'] != 'В наличии' or num(r['Цена']) < CFG['min_price'] or not photos_of(r): continue
         if CFG.get('only_used', True) and r['Новый/БУ'] not in ('БУ', 'Контракт'): continue
         c5, _, _ = category(r['Наименование'])
@@ -444,6 +482,7 @@ def eligible(cur, st):
         if c5 not in ('AUDIO', 'FARKOP') and not any(x in COMPAT_OK for x in compat_lines(r)): continue   # без проверенной применяемости Авито не опубликует
         o = oem_list(r)
         if o and norm(o[0]) in used_oem: continue
+        if colleague and dup_title(r) == make_title(r): continue   # заголовок не получается сделать отличным от коллеги — не берём
         out.append(r)
     if CFG.get('pick_by_demand'):
         out.sort(key=lambda r: (-demand_score(r), -num(r['Цена'])))   # 24.11: по ожидаемому спросу (data/demand.json)
@@ -468,6 +507,8 @@ def cmd_pick(args):
         n = CFG['per_day'] if st['items'] else CFG['start_batch']
     else: n = int(args[0]) if args else CFG['per_day']
     cur = load_csv(CSV_NEW); pool = eligible(cur, st)
+    if len(pool) < n and CFG.get('colleague', {}).get('enabled'):
+        pool = pool + eligible(cur, st, colleague=True)
     names, bodies, oems, got = collections.Counter(), collections.Counter(), set(), []
     for r in pool:
         if len(got) >= n: break
@@ -475,11 +516,13 @@ def cmd_pick(args):
         if o and o in oems: continue
         if names[r['Наименование']] >= 1 or bodies[donor_body(r)] >= max(3, n // 3): continue
         got.append(r); names[r['Наименование']] += 1; bodies[donor_body(r)] += 1; oems.add(o)
+    coll = colleague_set(); nd = 0
     for r in got:
-        a = r['Артикул'].strip()
-        st['items'][a] = {'status': 'new', 'added': TODAY, 'price': int(num(r['Цена'])), 'title': make_title(r),
+        a = r['Артикул'].strip(); dup = a in coll; nd += dup
+        st['items'][a] = {'status': 'new', 'added': TODAY, 'price': int(num(r['Цена'])), 'title': dup_title(r) if dup else make_title(r),
                           'oem': oem_list(r)[0] if oem_list(r) else '', 'photos': 0}
-    log(st, f'Добавлено в очередь {len(got)} (в пуле осталось {len(pool) - len(got)})')
+        if dup: st['items'][a]['dup'] = True
+    log(st, f'Добавлено в очередь {len(got)}' + (f', из них с аккаунтов коллеги {nd}' if nd else '') + f' (в пуле осталось {len(pool) - len(got)})')
     save_state(st)
 
 def cmd_topup(args):
@@ -488,6 +531,8 @@ def cmd_topup(args):
     need = [a for a, i in st['items'].items() if i['status'] == 'removed' and not i.get('replaced')]
     if not need: return
     cur = load_csv(CSV_NEW); pool = eligible(cur, st); oems = set(); got = []
+    if len(pool) < len(need) and CFG.get('colleague', {}).get('enabled'): pool = pool + eligible(cur, st, colleague=True)
+    coll = colleague_set()
     for r in pool:
         if len(got) >= len(need): break
         o = norm(oem_list(r)[0]) if oem_list(r) else ''
@@ -495,8 +540,8 @@ def cmd_topup(args):
         got.append(r); oems.add(o)
     for r in got:
         a = r['Артикул'].strip()
-        st['items'][a] = {'status': 'new', 'added': TODAY, 'price': int(num(r['Цена'])), 'title': make_title(r),
-                          'oem': oem_list(r)[0] if oem_list(r) else '', 'photos': 0, 'replaces': need[len(st['items']) % len(need)] if need else None}
+        st['items'][a] = {'status': 'new', 'added': TODAY, 'price': int(num(r['Цена'])), 'title': dup_title(r) if a in coll else make_title(r),
+                          'dup': a in coll, 'oem': oem_list(r)[0] if oem_list(r) else '', 'photos': 0, 'replaces': need[len(st['items']) % len(need)] if need else None}
     for a in need[:len(got)]: st['items'][a]['replaced'] = True
     log(st, f'Замена снятых позиций: добавлено {len(got)} вместо {", ".join(need[:len(got)])}')
     save_state(st)
@@ -507,10 +552,11 @@ def cmd_photos(args):
     for a, it in st['items'].items():
         if it['status'] not in ('new', 'active') or it.get('photos') or a not in cur: continue
         urls = photos_of(cur[a])[:10]; done = 0
+        if it.get('dup') and len(urls) >= 2: urls = [urls[1], urls[0]] + urls[2:]   # другое первое фото, чем у коллеги
         for k, u in enumerate(urls):
             dst = P('photos', f'{a}_{k}.jpg')
             if not os.path.exists(dst):
-                try: open(dst, 'wb').write(process_image(http_get(u), a, k))
+                try: open(dst, 'wb').write(process_image(http_get(u), a, k, dup=bool(it.get('dup'))))
                 except Exception as e: print('фото не скачалось', a, u, e); continue
             done += 1
         if done: it['photos'] = done; ok += 1
