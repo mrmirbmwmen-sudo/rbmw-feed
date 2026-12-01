@@ -1496,183 +1496,203 @@
    "first_feed": "2026-12-01"
   },
   "13504": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 15000,
    "title": "Рычаг задней подвески правый BMW X5 F95 F96 G09",
    "oem": "33308091188",
-   "photos": 0
+   "photos": 7,
+   "first_feed": "2026-12-01"
   },
   "26976": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 300000,
    "title": "Четверть крыло задняя левая оригинал BMW M2 G87",
    "oem": "41008086503",
-   "photos": 0,
-   "dup": true
+   "photos": 4,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "26975": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 200000,
    "title": "Бампер передний оригинал BMW M2 G87 цвет 475",
    "oem": "51117887588",
-   "photos": 0,
-   "dup": true
+   "photos": 9,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "26977": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 180000,
    "title": "Крыша оригинал BMW M2 G87 2024 цвет карбон",
    "oem": "51008085370",
-   "photos": 0,
-   "dup": true
+   "photos": 1,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "26863": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 140000,
    "title": "Капот оригинал BMW M2 G87 цвет 475 черный сапфир",
    "oem": "41009464525",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "26973": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 130000,
    "title": "Бампер задний оригинал BMW M2 G87 цвет 475 черный",
    "oem": "51127887593",
-   "photos": 0,
-   "dup": true
+   "photos": 8,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "16561": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 600000,
    "title": "Двигатель оригинал BMW X5 G05 LCI G09 G70 B58 2024",
    "oem": "11005A62666",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "24207": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 150000,
    "title": "Головка блока цилиндров ГБЦ оригинал BMW G05 B57",
    "oem": "11121031808",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "23154": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 192000,
    "title": "Рулевая рейка оригинал BMW X6 G06 G09 F96 F95",
    "oem": "32105B35838",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "14284": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 230000,
    "title": "Салон комфорт оригинал BMW G05 Рестайлинг BMW X5",
    "oem": "52108493243",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "25749": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 230000,
    "title": "Салон Komfort оригинал BMW X5 G05 LCI 2023",
    "oem": "51169108356",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "24211": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 150000,
    "title": "Турбина оригинал BMW X6 G06 G05 G70 B57",
    "oem": "11658596254",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "27653": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 130000,
    "title": "Люк крыши оригинал BMW X5 G05 LCI F95 2023",
    "oem": "54109466700",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "22234": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 180000,
    "title": "Бампер передний M Sport оригинал BMW G06 цвет A96",
    "oem": "51115A50FE4",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "24249": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 35000,
    "title": "Блок усилителя тормозов оригинал BMW M4 G82 LCI",
    "oem": "34517909436",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "26359": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 300000,
    "title": "Акустика BOWERS WILKINS оригинал BMW M5 F90 G31",
    "oem": "65 12 2622879",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "26972": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 130000,
    "title": "Редуктор заднего моста оригинал BMW M2 G87 G83 G82",
    "oem": "33108747239",
-   "photos": 0,
-   "dup": true
+   "photos": 8,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "19307": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 350000,
    "title": "Салон кожа черный оригинал BMW X7 G07 LCI 2023",
    "oem": "52108493393",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "18901": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 250000,
    "title": "Передняя панель кузова оригинал BMW X7 G07 LCI G06",
    "oem": "17115A5C817",
-   "photos": 0,
-   "dup": true
+   "photos": 8,
+   "dup": true,
+   "first_feed": "2026-12-01"
   },
   "16576": {
-   "status": "new",
+   "status": "active",
    "added": "2026-12-01",
    "price": 200000,
    "title": "АКПП оригинал BMW X5 G05 LCI G09 G70 2024",
    "oem": "24005A9B2D5",
-   "photos": 0,
-   "dup": true
+   "photos": 10,
+   "dup": true,
+   "first_feed": "2026-12-01"
   }
  },
  "log": [
