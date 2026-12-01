@@ -6,7 +6,7 @@
  "contact": "По телефону и в сообщениях",
  "min_price": 15000,
  "start_batch": 30,
- "per_day": 10,
+ "per_day": 20,
  "only_used": false,
  "only_bodies": [],
  "exclude_articles": [
