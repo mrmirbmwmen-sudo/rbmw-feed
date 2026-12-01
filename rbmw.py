@@ -466,7 +466,7 @@ def eligible(cur, st, colleague=False):
     coll = colleague_set()
     excl = set() if colleague else set(coll)
     excl |= set(str(x) for x in CFG.get('exclude_articles', []))
-    used_oem = {norm(i['oem']) for i in st['items'].values() if i.get('oem')}
+    used_oem = {norm(i['oem']) for i in st['items'].values() if i.get('oem') and i['status'] in ('new', 'active')}   # 01.12: проданная → следующий такой же экземпляр можно ставить
     out = []
     for a, r in cur.items():
         if a in st['items'] or a in excl: continue
