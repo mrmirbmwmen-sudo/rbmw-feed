@@ -510,15 +510,20 @@ def cmd_pick(args):
     if len(pool) < n and CFG.get('colleague', {}).get('enabled'):
         pool = pool + eligible(cur, st, colleague=True)
     names, bodies, oems, got = collections.Counter(), collections.Counter(), set(), []
+    prio = [str(x) for x in CFG.get('priority_articles', [])]   # 02.12: узлы, которые продаются на основном, — первыми, без ограничений партии
+    for r in sorted([r for r in pool if r['Артикул'].strip() in prio], key=lambda r: prio.index(r['Артикул'].strip())):
+        if len(got) >= n: break
+        got.append(r); names[r['Наименование']] += 1; bodies[donor_body(r)] += 1; oems.add(norm(oem_list(r)[0]) if oem_list(r) else '')
     for r in pool:
         if len(got) >= n: break
+        if r in got: continue
         o = norm(oem_list(r)[0]) if oem_list(r) else ''
         if o and o in oems: continue
         if names[r['Наименование']] >= 1 or bodies[donor_body(r)] >= max(3, n // 3): continue
         got.append(r); names[r['Наименование']] += 1; bodies[donor_body(r)] += 1; oems.add(o)
     coll = colleague_set(); nd = 0
     for r in got:
-        a = r['Артикул'].strip(); dup = a in coll; nd += dup
+        a = r['Артикул'].strip(); dup = a in coll or a in prio; nd += dup
         st['items'][a] = {'status': 'new', 'added': TODAY, 'price': int(num(r['Цена'])), 'title': dup_title(r) if dup else make_title(r),
                           'oem': oem_list(r)[0] if oem_list(r) else '', 'photos': 0}
         if dup: st['items'][a]['dup'] = True

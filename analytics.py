@@ -17,7 +17,7 @@ LOW_BALANCE = 500          # ₽: предупреждать, если на ко
 
 def creds():
     cid, sec = os.environ.get('AVITO_CLIENT_ID'), os.environ.get('AVITO_CLIENT_SECRET')
-    f = os.path.expanduser('~/.avito_creds')
+    f = os.path.expanduser(os.environ.get('AVITO_CREDS_FILE', '~/.avito_creds'))   # 01.12: основной аккаунт — ~/.avito_creds_main
     if (not cid or not sec) and os.path.exists(f):
         kv = dict(l.strip().split('=', 1) for l in open(f) if '=' in l)
         cid, sec = kv.get('AVITO_CLIENT_ID'), kv.get('AVITO_CLIENT_SECRET')
