@@ -6105,171 +6105,220 @@
   },
   "2026-12-02": {
    "20560": {
-    "impressions": 337,
-    "views": 57,
+    "impressions": 379,
+    "views": 64,
     "contacts": 0,
     "favorites": 0,
-    "allSpending": 57000
+    "allSpending": 64000
    },
    "22261": {
-    "impressions": 125,
-    "views": 32,
+    "impressions": 140,
+    "views": 36,
     "contacts": 0,
     "favorites": 2,
-    "allSpending": 23680
+    "allSpending": 26640
    },
    "26972": {
-    "impressions": 114,
-    "views": 28,
+    "impressions": 125,
+    "views": 30,
     "contacts": 0,
     "favorites": 0,
-    "allSpending": 30800
+    "allSpending": 33000
    },
    "22734": {
-    "impressions": 113,
-    "views": 22,
+    "impressions": 151,
+    "views": 29,
     "contacts": 0,
-    "favorites": 3,
-    "allSpending": 16280
+    "favorites": 4,
+    "allSpending": 21460
+   },
+   "26978": {
+    "impressions": 44,
+    "views": 18,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 13320
    },
    "26359": {
-    "impressions": 58,
+    "impressions": 65,
     "views": 13,
     "contacts": 0,
     "favorites": 1,
     "allSpending": 13000
    },
    "14284": {
-    "impressions": 55,
+    "impressions": 70,
+    "views": 13,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 9620
+   },
+   "26288": {
+    "impressions": 69,
     "views": 12,
     "contacts": 0,
+    "favorites": 3,
+    "allSpending": 12960
+   },
+   "26983": {
+    "impressions": 45,
+    "views": 10,
+    "contacts": 0,
     "favorites": 0,
-    "allSpending": 8880
+    "allSpending": 11000
    },
    "16561": {
+    "impressions": 46,
+    "views": 10,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 11000
+   },
+   "26964": {
     "impressions": 41,
-    "views": 11,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 12100
-   },
-   "26978": {
-    "impressions": 28,
-    "views": 11,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 8140
-   },
-   "28059": {
-    "impressions": 27,
     "views": 9,
     "contacts": 0,
     "favorites": 0,
-    "allSpending": 9900
+    "allSpending": 6660
    },
-   "26983": {
-    "impressions": 36,
+   "18912": {
+    "impressions": 38,
+    "views": 8,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 4400
+   },
+   "28059": {
+    "impressions": 31,
     "views": 8,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 8800
    },
-   "26964": {
-    "impressions": 31,
-    "views": 8,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 5920
-   },
-   "26288": {
-    "impressions": 41,
-    "views": 7,
-    "contacts": 0,
-    "favorites": 2,
-    "allSpending": 7560
-   },
    "25749": {
-    "impressions": 30,
+    "impressions": 39,
     "views": 7,
     "contacts": 0,
-    "favorites": 0,
+    "favorites": 1,
+    "allSpending": 5180
+   },
+   "21872": {
+    "impressions": 22,
+    "views": 7,
+    "contacts": 0,
+    "favorites": 1,
     "allSpending": 5180
    },
    "27125": {
-    "impressions": 20,
+    "impressions": 24,
     "views": 6,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 4980
    },
-   "21872": {
-    "impressions": 19,
-    "views": 6,
+   "27330": {
+    "impressions": 10,
+    "views": 5,
     "contacts": 0,
     "favorites": 1,
-    "allSpending": 4440
+    "allSpending": 4980
    },
    "26976": {
-    "impressions": 19,
+    "impressions": 23,
     "views": 5,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 5400
    },
+   "28138": {
+    "impressions": 30,
+    "views": 5,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 5500
+   },
    "19307": {
-    "impressions": 27,
+    "impressions": 30,
+    "views": 5,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 3700
+   },
+   "17336": {
+    "impressions": 20,
+    "views": 4,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 4320
+   },
+   "22926": {
+    "impressions": 18,
     "views": 4,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 2960
    },
-   "27330": {
-    "impressions": 7,
-    "views": 3,
+   "23026": {
+    "impressions": 19,
+    "views": 4,
     "contacts": 0,
-    "favorites": 1,
-    "allSpending": 2490
+    "favorites": 0,
+    "allSpending": 4320
    },
-   "22926": {
-    "impressions": 15,
+   "24740": {
+    "impressions": 18,
     "views": 3,
     "contacts": 0,
     "favorites": 0,
-    "allSpending": 2220
+    "allSpending": 3000
+   },
+   "26878": {
+    "impressions": 14,
+    "views": 3,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 1650
    },
    "20552": {
-    "impressions": 7,
+    "impressions": 11,
     "views": 2,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 2000
    },
-   "18912": {
-    "impressions": 3,
+   "16624": {
+    "impressions": 9,
     "views": 2,
     "contacts": 0,
     "favorites": 0,
-    "allSpending": 1100
+    "allSpending": 2200
    },
-   "26878": {
+   "26863": {
     "impressions": 8,
-    "views": 2,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 1100
-   },
-   "26973": {
-    "impressions": 26,
     "views": 2,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 2160
    },
-   "17336": {
-    "impressions": 14,
+   "3349": {
+    "impressions": 5,
     "views": 2,
     "contacts": 0,
-    "favorites": 1,
+    "favorites": 0,
+    "allSpending": 1400
+   },
+   "26973": {
+    "impressions": 27,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 2160
+   },
+   "27054": {
+    "impressions": 7,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
     "allSpending": 2160
    },
    "19090": {
@@ -6280,39 +6329,32 @@
     "allSpending": 2160
    },
    "23033": {
-    "impressions": 2,
+    "impressions": 4,
     "views": 2,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 2160
    },
-   "26967": {
-    "impressions": 12,
-    "views": 2,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 1660
-   },
    "27363": {
-    "impressions": 2,
+    "impressions": 3,
     "views": 2,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 1100
    },
+   "11450": {
+    "impressions": 3,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 740
+   },
    "25141": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 1,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 1080
-   },
-   "16624": {
-    "impressions": 7,
-    "views": 1,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 1100
    },
    "13160": {
     "impressions": 1,
@@ -6328,19 +6370,12 @@
     "favorites": 0,
     "allSpending": 740
    },
-   "26863": {
-    "impressions": 6,
+   "18006": {
+    "impressions": 3,
     "views": 1,
     "contacts": 0,
     "favorites": 0,
-    "allSpending": 1080
-   },
-   "3349": {
-    "impressions": 2,
-    "views": 1,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 700
+    "allSpending": 1100
    },
    "11403": {
     "impressions": 2,
@@ -6348,6 +6383,13 @@
     "contacts": 0,
     "favorites": 0,
     "allSpending": 740
+   },
+   "13164": {
+    "impressions": 3,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 550
    },
    "26977": {
     "impressions": 21,
@@ -6370,19 +6412,12 @@
     "favorites": 0,
     "allSpending": 1100
    },
-   "28138": {
-    "impressions": 1,
+   "28063": {
+    "impressions": 3,
     "views": 1,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 1100
-   },
-   "27054": {
-    "impressions": 6,
-    "views": 1,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 1080
    },
    "27601": {
     "impressions": 8,
@@ -6392,7 +6427,7 @@
     "allSpending": 1080
    },
    "23024": {
-    "impressions": 8,
+    "impressions": 9,
     "views": 1,
     "contacts": 0,
     "favorites": 0,
@@ -6419,6 +6454,20 @@
     "favorites": 0,
     "allSpending": 1100
    },
+   "26974": {
+    "impressions": 3,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1080
+   },
+   "27051": {
+    "impressions": 2,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 830
+   },
    "8523": {
     "impressions": 2,
     "views": 1,
@@ -6439,13 +6488,6 @@
     "contacts": 0,
     "favorites": 0,
     "allSpending": 1100
-   },
-   "23026": {
-    "impressions": 13,
-    "views": 1,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 1080
    },
    "23308": {
     "impressions": 2,
@@ -6468,6 +6510,20 @@
     "favorites": 0,
     "allSpending": 1080
    },
+   "24211": {
+    "impressions": 6,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1100
+   },
+   "26967": {
+    "impressions": 17,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 830
+   },
    "18949": {
     "impressions": 1,
     "views": 1,
@@ -6476,25 +6532,18 @@
     "allSpending": 1080
    },
    "26667": {
-    "impressions": 1,
+    "impressions": 12,
     "views": 1,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 1100
    },
    "16576": {
-    "impressions": 4,
+    "impressions": 5,
     "views": 1,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 1100
-   },
-   "11450": {
-    "impressions": 2,
-    "views": 0,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 0
    },
    "25202": {
     "impressions": 1,
@@ -6517,6 +6566,13 @@
     "favorites": 0,
     "allSpending": 0
    },
+   "26966": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
    "13242": {
     "impressions": 1,
     "views": 0,
@@ -6525,14 +6581,7 @@
     "allSpending": 0
    },
    "24209": {
-    "impressions": 4,
-    "views": 0,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 0
-   },
-   "24740": {
-    "impressions": 1,
+    "impressions": 5,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6546,7 +6595,7 @@
     "allSpending": 0
    },
    "28376": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6559,6 +6608,13 @@
     "favorites": 0,
     "allSpending": 0
    },
+   "18624": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
    "18991": {
     "impressions": 2,
     "views": 0,
@@ -6566,8 +6622,15 @@
     "favorites": 0,
     "allSpending": 0
    },
-   "16249": {
+   "18037": {
     "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "16249": {
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6587,8 +6650,15 @@
     "favorites": 0,
     "allSpending": 0
    },
+   "11647": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
    "17985": {
-    "impressions": 11,
+    "impressions": 12,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6623,7 +6693,7 @@
     "allSpending": 0
    },
    "13940": {
-    "impressions": 2,
+    "impressions": 4,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6638,13 +6708,6 @@
    },
    "22911": {
     "impressions": 6,
-    "views": 0,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 0
-   },
-   "18006": {
-    "impressions": 1,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6665,21 +6728,21 @@
     "allSpending": 0
    },
    "24868": {
-    "impressions": 2,
+    "impressions": 3,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "27030": {
-    "impressions": 1,
+    "impressions": 4,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "18011": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6693,7 +6756,7 @@
     "allSpending": 0
    },
    "28088": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6706,7 +6769,21 @@
     "favorites": 0,
     "allSpending": 0
    },
+   "18753": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
    "28140": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "19313": {
     "impressions": 1,
     "views": 0,
     "contacts": 0,
@@ -6734,8 +6811,22 @@
     "favorites": 0,
     "allSpending": 0
    },
-   "24008": {
+   "8500": {
     "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "24008": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "21289": {
+    "impressions": 5,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6749,7 +6840,7 @@
     "allSpending": 0
    },
    "9983": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6769,13 +6860,6 @@
     "favorites": 0,
     "allSpending": 0
    },
-   "13164": {
-    "impressions": 2,
-    "views": 0,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 0
-   },
    "16628": {
     "impressions": 3,
     "views": 0,
@@ -6783,8 +6867,22 @@
     "favorites": 0,
     "allSpending": 0
    },
-   "876": {
+   "13741": {
     "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "24905": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "876": {
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6805,7 +6903,7 @@
     "allSpending": 0
    },
    "2425": {
-    "impressions": 2,
+    "impressions": 3,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6819,21 +6917,28 @@
     "allSpending": 0
    },
    "13902": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "28405": {
-    "impressions": 3,
+    "impressions": 5,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28058": {
+    "impressions": 5,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "16008": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6853,6 +6958,13 @@
     "favorites": 0,
     "allSpending": 0
    },
+   "21869": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
    "987": {
     "impressions": 1,
     "views": 0,
@@ -6861,7 +6973,14 @@
     "allSpending": 0
    },
    "18591": {
-    "impressions": 1,
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18711": {
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6895,8 +7014,22 @@
     "favorites": 0,
     "allSpending": 0
    },
+   "25126": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13988": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
    "20872": {
-    "impressions": 2,
+    "impressions": 3,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6909,15 +7042,8 @@
     "favorites": 0,
     "allSpending": 0
    },
-   "26974": {
-    "impressions": 1,
-    "views": 0,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 0
-   },
-   "27051": {
-    "impressions": 2,
+   "12817": {
+    "impressions": 5,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6958,6 +7084,13 @@
     "favorites": 0,
     "allSpending": 0
    },
+   "28149": {
+    "impressions": 0,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 0
+   },
    "28399": {
     "impressions": 1,
     "views": 0,
@@ -6966,21 +7099,14 @@
     "allSpending": 0
    },
    "20146": {
-    "impressions": 6,
-    "views": 0,
-    "contacts": 0,
-    "favorites": 0,
-    "allSpending": 0
-   },
-   "24211": {
-    "impressions": 3,
+    "impressions": 8,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "13159": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -6993,15 +7119,22 @@
     "favorites": 0,
     "allSpending": 0
    },
+   "26984": {
+    "impressions": 5,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
    "12189": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "17997": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -7015,27 +7148,34 @@
     "allSpending": 0
    },
    "27764": {
-    "impressions": 4,
+    "impressions": 6,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "7555": {
-    "impressions": 7,
+    "impressions": 8,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "25623": {
-    "impressions": 1,
+    "impressions": 2,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
    "16787": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "16242": {
     "impressions": 1,
     "views": 0,
     "contacts": 0,
@@ -7056,15 +7196,22 @@
     "favorites": 0,
     "allSpending": 0
    },
-   "28270": {
+   "28411": {
     "impressions": 1,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
     "allSpending": 0
    },
-   "13474": {
+   "28270": {
     "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13474": {
+    "impressions": 3,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -7072,6 +7219,1086 @@
    },
    "20806": {
     "impressions": 6,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   }
+  },
+  "2026-12-03": {
+   "20559": {
+    "impressions": 430,
+    "views": 59,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 59000
+   },
+   "20560": {
+    "impressions": 125,
+    "views": 21,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 18000
+   },
+   "22734": {
+    "impressions": 55,
+    "views": 15,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 11100
+   },
+   "21621": {
+    "impressions": 56,
+    "views": 14,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 10360
+   },
+   "12817": {
+    "impressions": 35,
+    "views": 14,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 15400
+   },
+   "22261": {
+    "impressions": 39,
+    "views": 12,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 8140
+   },
+   "22259": {
+    "impressions": 70,
+    "views": 11,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 8140
+   },
+   "27353": {
+    "impressions": 60,
+    "views": 10,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 10800
+   },
+   "17336": {
+    "impressions": 32,
+    "views": 10,
+    "contacts": 1,
+    "favorites": 0,
+    "allSpending": 9720
+   },
+   "25748": {
+    "impressions": 61,
+    "views": 8,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 5920
+   },
+   "26288": {
+    "impressions": 69,
+    "views": 8,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 8640
+   },
+   "28065": {
+    "impressions": 35,
+    "views": 8,
+    "contacts": 1,
+    "favorites": 0,
+    "allSpending": 6640
+   },
+   "26978": {
+    "impressions": 36,
+    "views": 8,
+    "contacts": 0,
+    "favorites": 2,
+    "allSpending": 5920
+   },
+   "26972": {
+    "impressions": 43,
+    "views": 8,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 7700
+   },
+   "28061": {
+    "impressions": 24,
+    "views": 7,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 7700
+   },
+   "18912": {
+    "impressions": 17,
+    "views": 7,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 3850
+   },
+   "14284": {
+    "impressions": 25,
+    "views": 7,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 5180
+   },
+   "23452": {
+    "impressions": 25,
+    "views": 6,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 6000
+   },
+   "26967": {
+    "impressions": 25,
+    "views": 5,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 4150
+   },
+   "27330": {
+    "impressions": 13,
+    "views": 4,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 3320
+   },
+   "20872": {
+    "impressions": 3,
+    "views": 4,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 2960
+   },
+   "16561": {
+    "impressions": 14,
+    "views": 3,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 3300
+   },
+   "26359": {
+    "impressions": 10,
+    "views": 3,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 3000
+   },
+   "16624": {
+    "impressions": 7,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 2200
+   },
+   "26983": {
+    "impressions": 7,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 2200
+   },
+   "24249": {
+    "impressions": 9,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 1480
+   },
+   "27055": {
+    "impressions": 6,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 2160
+   },
+   "28088": {
+    "impressions": 2,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1660
+   },
+   "26964": {
+    "impressions": 7,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1480
+   },
+   "28138": {
+    "impressions": 19,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 2200
+   },
+   "18901": {
+    "impressions": 2,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 2160
+   },
+   "23026": {
+    "impressions": 20,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 2160
+   },
+   "19307": {
+    "impressions": 13,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1480
+   },
+   "25749": {
+    "impressions": 13,
+    "views": 2,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1480
+   },
+   "25141": {
+    "impressions": 3,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 0
+   },
+   "24209": {
+    "impressions": 2,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1100
+   },
+   "24740": {
+    "impressions": 17,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1000
+   },
+   "16132": {
+    "impressions": 7,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1100
+   },
+   "24868": {
+    "impressions": 0,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 830
+   },
+   "27126": {
+    "impressions": 7,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 830
+   },
+   "26976": {
+    "impressions": 8,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1080
+   },
+   "27480": {
+    "impressions": 8,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 1,
+    "allSpending": 740
+   },
+   "23024": {
+    "impressions": 3,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1080
+   },
+   "25097": {
+    "impressions": 1,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1080
+   },
+   "18711": {
+    "impressions": 2,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 740
+   },
+   "22926": {
+    "impressions": 8,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 740
+   },
+   "27051": {
+    "impressions": 1,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 830
+   },
+   "19090": {
+    "impressions": 2,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1080
+   },
+   "24207": {
+    "impressions": 2,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1100
+   },
+   "14542": {
+    "impressions": 3,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 740
+   },
+   "20146": {
+    "impressions": 6,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1000
+   },
+   "18105": {
+    "impressions": 7,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1080
+   },
+   "28064": {
+    "impressions": 5,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1100
+   },
+   "7555": {
+    "impressions": 3,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1080
+   },
+   "18949": {
+    "impressions": 2,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1080
+   },
+   "13155": {
+    "impressions": 0,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 740
+   },
+   "13474": {
+    "impressions": 1,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1100
+   },
+   "16576": {
+    "impressions": 3,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 1100
+   },
+   "25179": {
+    "impressions": 2,
+    "views": 1,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 830
+   },
+   "20552": {
+    "impressions": 8,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "11450": {
+    "impressions": 4,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "25202": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28400": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "26966": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28376": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "25084": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18624": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18991": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13078": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "17499": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "26863": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "6544": {
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "27345": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "17985": {
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "10026": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "3349": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "16625": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13940": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "22911": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "9984": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "27030": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18011": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "11403": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "3077": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18039": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13840": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18753": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "12190": {
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "7427": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "24008": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "21289": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "11400": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "9983": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "15755": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13164": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "26977": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "23063": {
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28068": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13974": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13741": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "24905": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18524": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "1770": {
+    "impressions": 10,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28408": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "26878": {
+    "impressions": 11,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28298": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13931": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "26973": {
+    "impressions": 6,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "27054": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "16311": {
+    "impressions": 5,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28063": {
+    "impressions": 5,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "27601": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "21869": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18591": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13038": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "22753": {
+    "impressions": 8,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28059": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "20360": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "11951": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "3249": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28406": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "12996": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "18042": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13988": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "22806": {
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "27125": {
+    "impressions": 6,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28055": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28441": {
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13330": {
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "24208": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "27653": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "26937": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28399": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "24211": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "21875": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "27463": {
+    "impressions": 4,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "23033": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "22234": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "26984": {
+    "impressions": 4,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "14543": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "13085": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "12189": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "19415": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "27764": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "25623": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "22568": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "16787": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "4269": {
+    "impressions": 2,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "2947": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "28270": {
+    "impressions": 3,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "26667": {
+    "impressions": 6,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "17529": {
+    "impressions": 1,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "21872": {
+    "impressions": 9,
+    "views": 0,
+    "contacts": 0,
+    "favorites": 0,
+    "allSpending": 0
+   },
+   "20806": {
+    "impressions": 1,
     "views": 0,
     "contacts": 0,
     "favorites": 0,
@@ -8199,6 +9426,156 @@
    "avito_id": 8428305411,
    "title": "Коленвал оригинал BMW X5 G05 B57 2023",
    "price": 70000
+  },
+  "25179": {
+   "avito_id": 8672843087,
+   "title": "Кассета радиаторов оригинал BMW X5 G05 LCI 2023",
+   "price": 250000
+  },
+  "23452": {
+   "avito_id": 8671403093,
+   "title": "Акустика bowers wilkins оригинал BMW XM G09 G07",
+   "price": 250000
+  },
+  "2947": {
+   "avito_id": 8640434644,
+   "title": "Колодки тормозные передние оригинал BMW X5 G05",
+   "price": 18040
+  },
+  "14543": {
+   "avito_id": 8595701235,
+   "title": "Суппорт тормозной задний правый оригинал BMW G05",
+   "price": 16000
+  },
+  "27463": {
+   "avito_id": 8587175708,
+   "title": "Торпедо оригинал BMW X6 G06 LCI 2023",
+   "price": 60000
+  },
+  "28064": {
+   "avito_id": 8586795568,
+   "title": "Турбина оригинал BMW X5 G05 LCI G06 G70 G23 B58",
+   "price": 110000
+  },
+  "21875": {
+   "avito_id": 8586636199,
+   "title": "Рулевая рейка оригинал BMW X5 F95 LCI G09 F96 2023",
+   "price": 192000
+  },
+  "18105": {
+   "avito_id": 8585492960,
+   "title": "Бампер задний оригинал BMW X4 G02 LCI цвет серый",
+   "price": 80000
+  },
+  "26937": {
+   "avito_id": 8581424673,
+   "title": "Крыло переднее левое оригинал BMW M2 G87 цвет 475",
+   "price": 80000
+  },
+  "13330": {
+   "avito_id": 8567446413,
+   "title": "Рулевая рейка оригинал BMW X5 F95 F96",
+   "price": 160000
+  },
+  "28441": {
+   "avito_id": 8567305020,
+   "title": "Карданный вал передний BMW M4 G82 LCI G83 G87 G80",
+   "price": 25000
+  },
+  "22806": {
+   "avito_id": 8566310349,
+   "title": "Щиток приборов оригинал BMW X4 G02 LCI 2023",
+   "price": 45000
+  },
+  "20360": {
+   "avito_id": 8541393731,
+   "title": "Блок ABS оригинал BMW X5 G05",
+   "price": 35000
+  },
+  "22259": {
+   "avito_id": 8541100562,
+   "title": "Салон Individual кожа оригинал BMW XM G09 2023",
+   "price": 450000
+  },
+  "22753": {
+   "avito_id": 8536822308,
+   "title": "Люк крыши оригинал BMW X4 G02 LCI F98 2023",
+   "price": 65000
+  },
+  "27353": {
+   "avito_id": 8519567648,
+   "title": "Защита двигателя передняя оригинал BMW M2 G87 S58",
+   "price": 50000
+  },
+  "16311": {
+   "avito_id": 8519379393,
+   "title": "Редуктор заднего моста оригинал BMW X7 G07 LCI",
+   "price": 152000
+  },
+  "21621": {
+   "avito_id": 8519243721,
+   "title": "Торпеда оригинал BMW X4 G02 LCI F98 G01 F97 2023",
+   "price": 60000
+  },
+  "20559": {
+   "avito_id": 8506371242,
+   "title": "Комплект Harman Kardon оригинал BMW X6 G06 LCI F96",
+   "price": 80000
+  },
+  "1770": {
+   "avito_id": 8505973663,
+   "title": "Усилитель звука оригинал BMW X3 G01 LCI 2023",
+   "price": 33600
+  },
+  "27480": {
+   "avito_id": 8505915803,
+   "title": "Накладки салона декоративные оригинал BMW X6 G06",
+   "price": 80000
+  },
+  "23063": {
+   "avito_id": 8504391963,
+   "title": "Порог кузова правый оригинал BMW M4 G82 цвет 475",
+   "price": 40000
+  },
+  "27126": {
+   "avito_id": 8496211721,
+   "title": "Катализатор правый оригинал BMW X5 F95 LCI G06 S68",
+   "price": 125000
+  },
+  "12190": {
+   "avito_id": 8478232312,
+   "title": "Фара светодиодная левая оригинал BMW M3 G80 G82",
+   "price": 120000
+  },
+  "28065": {
+   "avito_id": 8468447133,
+   "title": "Сажевый фильтр оригинал BMW X5 G05 LCI G09 B58",
+   "price": 80000
+  },
+  "25748": {
+   "avito_id": 8444223846,
+   "title": "Салон Komfort оригинал BMW X7 G07 LCI 2023",
+   "price": 230000
+  },
+  "6544": {
+   "avito_id": 8443868214,
+   "title": "Дверь боковая задняя правая оригинал BMW G11",
+   "price": 30000
+  },
+  "27055": {
+   "avito_id": 8443666112,
+   "title": "Зеркало боковое правое оригинал BMW G87 цвет 475",
+   "price": 72000
+  },
+  "16132": {
+   "avito_id": 8443292511,
+   "title": "Турбокомпрессор оригинал BMW X3 G01 LCI G23 B58",
+   "price": 80000
+  },
+  "28061": {
+   "avito_id": 8427997328,
+   "title": "Двигатель оригинал BMW X7 G07 LCI G06 G05 G70 B58",
+   "price": 500000
   }
  }
 }
