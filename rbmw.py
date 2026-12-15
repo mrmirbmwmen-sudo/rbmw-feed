@@ -432,7 +432,7 @@ def cmd_fetch(args):
 def cmd_sync(args):
     st = load_state(); cur = load_csv(CSV_NEW)
     prev = set(load_csv(CSV_PREV)) if os.path.exists(CSV_PREV) else set()
-    sold, price = [], []
+    sold, price, cheap = [], [], []
     for a, it in st['items'].items():
         if it['status'] != 'active': continue
         if a in cur:
@@ -448,17 +448,22 @@ def cmd_sync(args):
                     note = (f' [снижение {round(100 - 100 * p / it["price"])}%: массовая переоценка в базе — так же стоят ещё {eq} шт.]' if eq
                             else f' [ВНИМАНИЕ снижение {round(100 - 100 * p / it["price"])}%: одиночное, похожих по такой цене в базе нет — проверьте Bazon]')
                 price.append(f"№{a} {it['title']}: {it['price']} → {p}{note}"); it['price'] = p
+            if it['price'] < CFG['min_price']:   # 15.12: все объявления не дешевле min_price — снимаем, место займёт новая позиция (topup)
+                it['status'] = 'removed'; it['removed'] = TODAY; cheap.append(f"№{a} {it['title']} ({it['price']} ₽)")
             continue
         # нет в прайсе: продано, если было в прошлом прайсе или дороже порога выгрузки (дешёвые Bazon иногда не выгружает)
         if a in prev or it['price'] > CFG.get('bazon_hidden_below', 6400):
             it['status'] = 'sold'; it['sold'] = TODAY; sold.append(f"№{a} {it['title']} ({it['price']} ₽)")
     if sold: log(st, 'Продано/снято: ' + '; '.join(sold))
     if price: log(st, 'Цены: ' + '; '.join(price))
+    if cheap: log(st, f"Снято: цена ниже {CFG['min_price']} ₽: " + '; '.join(cheap))
     print(f'продано {len(sold)}, цен изменено {len(price)}')
     save_state(st)
 
 def colleague_set():
     return set(str(x) for x in json.load(open(P('data', 'exclude_colleague.json'))))
+
+def _tk(t): return re.sub(r'\W+', ' ', (t or '').lower()).strip()
 
 def eligible(cur, st, colleague=False):
     # colleague=True — позиции, которые стоят на аккаунтах коллеги (01.12: по решению владельца берём их,
@@ -467,6 +472,10 @@ def eligible(cur, st, colleague=False):
     excl = set() if colleague else set(coll)
     excl |= set(str(x) for x in CFG.get('exclude_articles', []))
     used_oem = {norm(i['oem']) for i in st['items'].values() if i.get('oem') and i['status'] in ('new', 'active')}   # 01.12: проданная → следующий такой же экземпляр можно ставить
+    # 15.12 решение владельца: новые позиции не повторяют то, что уже стоит на аккаунте — ни по номеру, ни по заголовку, ни по «наименование + кузов»
+    live = [a for a, i in st['items'].items() if i['status'] in ('new', 'active')]
+    used_title = {_tk(st['items'][a].get('title')) for a in live}
+    used_nb = {(cur[a]['Наименование'].strip().lower(), cur[a]['Кузов'].strip()) for a in live if a in cur}
     out = []
     for a, r in cur.items():
         if a in st['items'] or a in excl: continue
@@ -482,6 +491,8 @@ def eligible(cur, st, colleague=False):
         if c5 not in ('AUDIO', 'FARKOP') and not any(x in COMPAT_OK for x in compat_lines(r)): continue   # без проверенной применяемости Авито не опубликует
         o = oem_list(r)
         if o and norm(o[0]) in used_oem: continue
+        if (r['Наименование'].strip().lower(), r['Кузов'].strip()) in used_nb: continue
+        if _tk(dup_title(r) if colleague else make_title(r)) in used_title: continue
         if colleague and dup_title(r) == make_title(r): continue   # заголовок не получается сделать отличным от коллеги — не берём
         out.append(r)
     if CFG.get('pick_by_demand'):
@@ -507,9 +518,10 @@ def cmd_pick(args):
         n = CFG['per_day'] if st['items'] else CFG['start_batch']
     else: n = int(args[0]) if args else CFG['per_day']
     cur = load_csv(CSV_NEW); pool = eligible(cur, st)
-    if len(pool) < n and CFG.get('colleague', {}).get('enabled'):
+    if CFG.get('colleague', {}).get('enabled'):   # 15.12: добираем до per_day из пула коллеги всегда, а не только когда свой пул < n
         pool = pool + eligible(cur, st, colleague=True)
     names, bodies, oems, got = collections.Counter(), collections.Counter(), set(), []
+    coll0, titles = colleague_set(), set()
     prio = [str(x) for x in CFG.get('priority_articles', [])]   # 02.12: узлы, которые продаются на основном, — первыми, без ограничений партии
     for r in sorted([r for r in pool if r['Артикул'].strip() in prio], key=lambda r: prio.index(r['Артикул'].strip())):
         if len(got) >= n: break
@@ -519,8 +531,10 @@ def cmd_pick(args):
         if r in got: continue
         o = norm(oem_list(r)[0]) if oem_list(r) else ''
         if o and o in oems: continue
+        if _tk(dup_title(r) if r['Артикул'].strip() in coll0 or r['Артикул'].strip() in prio else make_title(r)) in titles: continue
         if names[r['Наименование']] >= 1 or bodies[donor_body(r)] >= max(3, n // 3): continue
         got.append(r); names[r['Наименование']] += 1; bodies[donor_body(r)] += 1; oems.add(o)
+        titles.add(_tk(dup_title(r) if r['Артикул'].strip() in coll0 or r['Артикул'].strip() in prio else make_title(r)))
     coll = colleague_set(); nd = 0
     for r in got:
         a = r['Артикул'].strip(); dup = a in coll or a in prio; nd += dup
@@ -537,12 +551,14 @@ def cmd_topup(args):
     if not need: return
     cur = load_csv(CSV_NEW); pool = eligible(cur, st); oems = set(); got = []
     if len(pool) < len(need) and CFG.get('colleague', {}).get('enabled'): pool = pool + eligible(cur, st, colleague=True)
-    coll = colleague_set()
+    coll = colleague_set(); tl, nm = set(), set()
     for r in pool:
         if len(got) >= len(need): break
         o = norm(oem_list(r)[0]) if oem_list(r) else ''
         if o and o in oems: continue
-        got.append(r); oems.add(o)
+        t = _tk(dup_title(r) if r['Артикул'].strip() in coll else make_title(r))
+        if t in tl or r['Наименование'] in nm: continue   # 15.12: без повторов внутри замены
+        got.append(r); oems.add(o); tl.add(t); nm.add(r['Наименование'])
     for r in got:
         a = r['Артикул'].strip()
         st['items'][a] = {'status': 'new', 'added': TODAY, 'price': int(num(r['Цена'])), 'title': dup_title(r) if a in coll else make_title(r),
@@ -595,9 +611,29 @@ def lists_of(wb, ws, h):
         except Exception: pass
     return L
 
+def uniq_titles(st):
+    """15.12 решение владельца: объявления на аккаунте не повторяются. Одинаковые заголовки у разных деталей
+    (разные номера) различаем концовкой номера детали — так было и раньше на Авито (напр. «... F95 F96 8091187»)."""
+    g = collections.defaultdict(list)
+    for a, i in st['items'].items():
+        if i['status'] in ('new', 'active'): g[_tk(i['title'])].append(a)
+    fixed = []
+    for t, arts in g.items():
+        if len(arts) < 2: continue
+        for a in arts:
+            it = st['items'][a]; tail = norm(it.get('oem', ''))[-7:] or a
+            w = it['title'].split()
+            for drop in (lambda x: re.fullmatch(r'(19|20)\d\d', x), lambda x: x.lower() == 'оригинал'):   # сначала год и «оригинал», модель и кузов оставляем
+                while len(' '.join(w + [tail])) > 50 and any(drop(x) for x in w): w.remove(next(x for x in w if drop(x)))
+            while w and len(' '.join(w + [tail])) > 50: w.pop()
+            new = ' '.join(w + [tail])
+            if new != it['title']: fixed.append(f"№{a}: {it['title']} → {new}"); it['title'] = new
+    if fixed: log(st, 'Заголовки без повторов: ' + '; '.join(fixed)); save_state(st)
+
+
 def cmd_build(args):
     import openpyxl
-    st = load_state(); cur = load_csv(CSV_NEW)
+    st = load_state(); uniq_titles(st); st = load_state(); cur = load_csv(CSV_NEW)
     allow_raw = '--raw-photos' in args
     wb = openpyxl.load_workbook(P('data', 'template.xlsx'))
     base = CFG.get('photo_base', '').rstrip('/') + '/'
