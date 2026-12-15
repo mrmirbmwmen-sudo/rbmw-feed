@@ -229,6 +229,9 @@ def make_desc(r, art, title):
     comp = '\n'.join(compat_lines(r))
     bb = text.bodies(comp, title); syn = synonyms(r, title, bb)
     syn = CFG.get('syn_override', {}).get(art, syn)   # 21.11: свои строки синонимов для отдельных объявлений (фары)
+    # 15.12 правило руководства: в первых строках описания без знаков (запятые, косые, скобки) — «б/у» убираем, состояние есть в параметрах
+    syn = list(dict.fromkeys(y for y in (re.sub(r'\s+', ' ', re.sub(r'(?i)\s*\bб/у\b|[,/()\[\];:«»"—–]', ' ', x)).strip() for x in syn)
+                             if y and y.lower() != title.lower()))
     # первая строка = заголовок дословно (правило руководства); 21.11 вечер: артикул жирным после строк синонимов
     L = ['<p><strong>' + esc(title) + '</strong>' + ''.join('<br>' + esc(x) for x in syn) + '<br><strong>Артикул товара №' + art + '</strong></p>']
     if text.is_door(title): L.append(text.DOORNOTE)
