@@ -37,8 +37,20 @@ def req(path, data=None, method=None, form=False):
         if form: body = urllib.parse.urlencode(data).encode(); h['Content-Type'] = 'application/x-www-form-urlencoded'
         else: body = json.dumps(data).encode(); h['Content-Type'] = 'application/json'
     if _tok and path != '/token': h['Authorization'] = 'Bearer ' + _tok
-    r = urllib.request.Request(API + path, data=body, headers=h, method=method or ('POST' if body else 'GET'))
-    with urllib.request.urlopen(r, timeout=60) as f: return json.loads(f.read())
+    m = method or ('POST' if body else 'GET')
+    r = urllib.request.Request(API + path, data=body, headers=h, method=m)
+    # 19.12: разовые 429/502/503/504 и таймауты Авито роняли guard.py 1–2 раза в сутки. GET повторяем до 2 раз; POST не трогаем.
+    for att in range(3):
+        try:
+            with urllib.request.urlopen(r, timeout=60) as f: return json.loads(f.read())
+        except urllib.error.HTTPError as e:
+            if m != 'GET' or e.code not in (429, 502, 503, 504) or att == 2: raise
+            ra = e.headers.get('Retry-After', '') if e.headers else ''
+            wait = min(int(ra), 60) if ra.isdigit() else (10, 30)[att]
+        except (urllib.error.URLError, TimeoutError):
+            if m != 'GET' or att == 2: raise
+            wait = (10, 30)[att]
+        import time; time.sleep(wait)
 
 
 def uid(): return req('/core/v1/accounts/self')['id']
