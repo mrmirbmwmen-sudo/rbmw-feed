@@ -90,6 +90,16 @@ def main():
         if a not in miss: h['missing'].pop(a)
     for a in miss: h['missing'].setdefault(a, NOW.isoformat(timespec='minutes'))
     old = [a for a, t in h['missing'].items() if (NOW - datetime.datetime.fromisoformat(t)).total_seconds() > 3 * 3600]
+    # 18.12: если Авито давно не забирал файл, «не активны» — следствие остановки загрузок, а не отклонение позиций
+    stalled = None
+    try:
+        up = (A.req('/autoload/v4/uploads?per_page=1').get('uploads') or [{}])[0]
+        last = datetime.datetime.fromisoformat(up['started_at'].replace('Z', '+00:00'))
+        if (NOW - last).total_seconds() > 2 * 3600: stalled = last.astimezone(A.MSK).strftime('%d.%m %H:%M')
+    except Exception: pass
+    if stalled:
+        msgs.append(f'ВНИМАНИЕ Авито не забирает файл с {stalled} МСК — новые позиции не публикуются, автостоп и снятия не выполняются')
+        old = []
     if old: msgs.append(f'ВНИМАНИЕ в файле, но не активны на Авито дольше 3 ч ({len(old)}): ' + ', '.join(sorted(old)[:15]))
 
     # 4б. 01.12: позиции с аккаунтов коллеги — автостоп, если Авито их не пропускает (дубли)

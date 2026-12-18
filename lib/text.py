@@ -86,22 +86,33 @@ def bodies(compat,title):
     for x in b:
         if x not in out: out.append(x)
     return out[:6]
+SIDE_RE=r'(?i)^(перед|задн|лев|прав|верх|нижн)'
 def syn_lines(title,bb):
-    pre=re.split(r'(?i)\bBMW\b',title,1)[0].lower().split()
-    w=next((x for x in pre if x in SYN),'')
-    if re.search(r'багажник|капот|двер[ия] ',' '.join(pre)) and w=='амортизатор': w=''
+    """18.12: синонимы по словарю без мусора: «оригинал» из заголовка не переносим (было «оригинал оригинал»),
+    словарь применяем только к главному слову (перед ним могут стоять лишь сторона/положение), остаток названия сохраняем,
+    слова стороны не дублируем («Задний фонарь задний правый» → «Задний фонарь правый»)."""
     rest=re.split(r'(?i)\bBMW\b',title,1)
-    name=rest[0].strip(); tail=' '.join(bb) if bb else (rest[1].strip() if len(rest)>1 else '')
-    keys=[k for x in name.split()[1:] for k in END['m'] if x.lower().startswith(k)]
+    name=' '.join(x for x in rest[0].split() if x.lower()!='оригинал').strip()
+    tail=' '.join(bb) if bb else (rest[1].strip() if len(rest)>1 else '')
+    words=name.split(); low=[x.lower() for x in words]
+    wi=next((i for i,x in enumerate(low) if x in SYN),None)
+    if wi is None or any(not re.match(SIDE_RE,x) for x in low[:wi]): return _base(name,tail,title)
+    w=low[wi]
+    if re.search(r'багажник|капот|двер[ия] ',' '.join(low)) and w=='амортизатор': return _base(name,tail,title)
+    other=[x for i,x in enumerate(words) if i!=wi]
+    keys=list(dict.fromkeys(k for x in other for k in END['m'] if x.lower().startswith(k)))
+    keep=[x for x in other if not re.match(SIDE_RE,x)]
     out=[]
     for s in SYN.get(w,[])[:3]:
-        g=gender(s.split()[0]); side=' '.join(END[g][k] for k in keys)
-        L=re.sub(r'\s+',' ',f'{s} {side} BMW {tail}').strip()
-        if L.lower()!=title.lower() and L not in out: out.append(L)
-    if bb and len(out)<3:
-        L=f'{name} BMW {" ".join(bb)}'.strip()
-        if L.lower()!=title.lower() and L not in out: out.append(L)
-    return out[:3]
+        g=gender(s.split()[0]); sl=s.lower().split()
+        side=' '.join(END[g][k] for k in keys if END[g][k] not in sl)
+        kp=' '.join(x for x in keep if x.lower() not in sl)
+        L=re.sub(r'\s+',' ',f'{s} {kp} {side} BMW {tail}').strip()
+        if L.lower()!=f'{name} BMW {tail}'.lower() and L.lower()!=title.lower() and L not in out: out.append(L)
+    return (out+[x for x in _base(name,tail,title) if x not in out])[:3]
+def _base(name,tail,title):
+    L=re.sub(r'\s+',' ',f'{name} BMW {tail}').strip()
+    return [L] if tail and L.lower()!=title.lower() else []
 HEAD=[r'^\s*<p><strong>[^<]*— оригинал BMW[^<]*</strong></p>\s*',r'^\s*<p>Актуально на [^<]*</p>\s*',r'^\s*Актуально на [^<.]*\.[^<]*?(?=<)']
 DOORNOTE='<p><strong>Цена за голую дверь без комплектующих</strong></p>'
 VINP='Перед покупкой пришлите VIN своего автомобиля, менеджер проверит на совместимость.'

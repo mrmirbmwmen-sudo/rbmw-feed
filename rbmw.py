@@ -127,6 +127,19 @@ def color_suffixes(r):
     ru = re.split(r'[/(]', c)[0].strip().lower()
     return [f'цвет {ru}'] if re.fullmatch(r'[а-яё -]{3,25}', ru) else []
 
+BODY_COLOR = [(r'(?i)сапфир|sapphire|carbon.?schwarz|черн|schwarz|black|\b(475|416|668|P95)\b', 'Черный'),
+              (r'(?i)бел|weiss|white|\b(300|A96|C3Z)\b', 'Белый'), (r'(?i)сер(ый|ая|ое)|grau|grey|gray|\b(C4P|C4W|A90)\b', 'Серый'),
+              (r'(?i)син|blau|blue|\b(C1M|C31|A89)\b', 'Синий'), (r'(?i)красн|\brot\b|red', 'Красный'),
+              (r'(?i)серебр|silber|silver', 'Серебряный')]
+
+def body_color(r, title):
+    """18.12: параметр «Цвет кузова» (фильтр Авито) из цвета Bazon, иначе из «цвет …» в заголовке; карбон и прочее — «Другой цвет»."""
+    src = re.sub(r'[_/]', ' ', r.get('Цвет', '') or '').strip()
+    if not src:
+        m = re.search(r'(?i)\bцвет\s+(.+)$', title); src = m.group(1) if m else ''
+    if not src: return None
+    return next((v for k, v in BODY_COLOR if re.search(k, src)), 'Другой цвет')
+
 def engine_short(r, name):
     """24.11: короткий код двигателя (B58, S68…) для моторных деталей — так ищут покупатели (правило руководства)."""
     if category(name)[0] not in ENGINE_C5 and not re.search(r'(?i)двигател|\bDME\b|\bDDE\b', name): return ''
@@ -200,21 +213,36 @@ def is_orig(r, art=None):
     art = art or r.get('Артикул')
     return art not in CFG.get('not_original', []) and r.get('Производитель', 'BMW').strip() in ('BMW', '')
 
+def model_short(r):
+    """18.12: серия для строки синонимов: «X5 xDrive50e LCI» → «X5», «5 - series» → «5 серия», «M4 Competition» → «M4»."""
+    m = norm_model(r['Модель']).split()
+    if not m: return ''
+    if re.fullmatch(r'\d', m[0]): return m[0] + (' серия' if len(m) > 1 and m[1] == 'серия' else '')
+    return m[0] if re.fullmatch(r'(?i)[XMZi]\d{0,2}M?|XM', m[0]) else ''
+
 def synonyms(r, title, bb):
-    """3-4 строки синонимов без знаков: словарь руководства + код двигателя для моторных деталей + общие формы."""
+    """4 строки синонимов без знаков. 18.12: «оригинал» из заголовка (позиции коллеги) не повторяем,
+    всегда добираем до 4 осмысленных строк: словарь → код двигателя → оригинал → серия → «для BMW» → год."""
     out = text.syn_lines(title, bb)
-    name = re.split(r'(?i)\bBMW\b', title, maxsplit=1)[0].strip()
-    tail = ' '.join(bb)
+    rest = re.split(r'(?i)\bBMW\b', title, maxsplit=1)
+    name = ' '.join(x for x in rest[0].split() if x.lower() != 'оригинал').strip()
+    tail = ' '.join(bb) or re.sub(r'\s*\b(19|20)\d\d\b', '', rest[1] if len(rest) > 1 else '').strip()
     c5 = category(r['Наименование'])[0]
-    ec = engine_code(r)
+    ec = engine_code(r); ms = model_short(r); yr = str(r.get('Год') or '').strip()
     extra = []
     if ec and c5 in ENGINE_C5: extra.append(f'{name} BMW {ec} {tail}')
-    extra += [f'{name} оригинал BMW {tail}' if is_orig(r) else f'{name} для BMW {tail} аналог',
-              f'{name} BMW {tail} {"новая" if r["Новый/БУ"] == "Новый" else "б/у"}']
+    extra.append(f'{name} оригинал BMW {tail}' if is_orig(r) else f'{name} для BMW {tail} аналог')
+    if ms and ms.split()[0] not in tail.split(): extra.append(f'{name} BMW {ms} {tail}')
+    if is_orig(r): extra.append(f'{name} для BMW {tail}')
+    if re.fullmatch(r'(19|20)\d\d', yr): extra.append(f'{name} BMW {tail} {yr}')
+    extra.append(f'{name} BMW {tail}')
+    if len(bb) > 1: extra += [f'{name} BMW {ms} {bb[0]}', f'{name} BMW {bb[0]}']
+    if ms: extra.append(f'{name} BMW {ms}')
+    seen = {x.lower() for x in out} | {title.lower()}
     for x in extra:
         x = re.sub(r'\s+', ' ', x).strip()
         if len(out) >= 4: break
-        if x.lower() != title.lower() and x not in out: out.append(x)
+        if x.lower() not in seen: out.append(x); seen.add(x.lower())
     return out[:4]
 
 def soft_caps(x):
@@ -679,6 +707,9 @@ def cmd_build(args):
             tcol = {'TipDetaliKuzova': 'Тип детали кузова', 'EngineSparePartType': 'Тип детали двигателя',
                     'TransmissionSparePartType': 'Тип детали трансмиссии'}.get(tag)
             if tcol: v[tcol] = val
+        if 'Цвет кузова' in h:
+            bc = body_color(r, title)
+            if bc: v['Цвет кузова'] = bc
         if CFG.get('delivery', True):
             d = delivery(title)
             if d:
