@@ -115,6 +115,7 @@ def main():
 
     # 5. утренняя самопроверка
     if NOW.hour == 9:
+      try:   # 18.12: статистика Авито часто 429/504 — сводка не должна ронять самопроверку
         adv = A.advance()
         S = A.stats_v2(A.uid(), (NOW.date() - datetime.timedelta(days=2)).isoformat(), NOW.date().isoformat())
         spend3 = sum(v.get('allSpending', 0) for v in S.values()) / 100
@@ -125,6 +126,8 @@ def main():
                     f"последний отчёт Авито — {rep.get('status')}; пул от {rbmw.CFG['min_price']} ₽ — {pool} поз.; "
                     f"аванс {adv:.0f} ₽, расход ~{per_day:.0f} ₽/день" + (f", хватит на ~{days:.1f} дн." if days else ''))
         if days is not None and days < 5: msgs.append(f'ВНИМАНИЕ баланса Авито хватит примерно на {days:.1f} дн. — пополните аванс')
+      except Exception as e:
+        msgs.append(f'утренняя сводка не собрана (API Авито: {e})')
 
     json.dump(h, open(HEALTH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for m in msgs: print(m)

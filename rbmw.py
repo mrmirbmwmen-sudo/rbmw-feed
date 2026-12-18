@@ -269,14 +269,19 @@ def make_desc(r, art, title):
         cond = ('Новая' if r['Новый/БУ'] == 'Новый' else 'Б/у') + ' запчасть, не оригинал' + (f' (производитель {esc(mk)})' if mk and mk != 'BMW' else ' (аналог)')
     sell = [cond + ' в наличии в Москве']
     if delivery(title): sell.append('Отправка по России через Авито Доставку')
-    L.append('<p>' + '<br>'.join(sell) + '</p>')
-    L.append(text.KOMPL)
+    # 18.12: порядок как в образце руководства — номер и кросс-номера, применяемость, затем состояние и условия
     nums = oem_list(r)
     info = []
     if nums: info.append(('Номер детали BMW ' if is_orig(r, art) else 'Заменяет оригинальный номер BMW ') + esc(nums[0]))
     cross = [x for x in nums[1:] if len(x) >= 7 and x != nums[0]][:5]
     if cross: info.append('Кросс-номера ' + esc(' '.join(dict.fromkeys(cross))))
     if info: L.append('<p>' + '<br>'.join(info) + '</p>')
+    if comp:
+        fl = []
+        for x in comp.split('\n'):
+            p = x.split('|'); fl.append(clean(f'BMW {p[1]} {p[2]}'))
+        L.append('<p><strong>' + esc(re.split(r'(?i)\s+BMW\b', title, 1)[0]) + ' подходит для</strong><br>' + '<br>'.join(esc(x) for x in fl) + '</p>')
+    SELL = '<p>' + '<br>'.join(sell) + '</p>'
     com = r['Комментарий'].replace('\\n', '\n')
     # блок применяемости Bazon выводим отдельно («Подходит для»); 21.11: и когда комментарий с него начинается
     com = re.split(r'(?i)(?:^|\n\s*\n)\s*' + re.escape(r['Наименование'].strip()) + r'\s+подходит', com)[0]
@@ -291,11 +296,7 @@ def make_desc(r, art, title):
     if r['Год']: donor += f' {esc(r["Год"])} года выпуска'
     if not is_orig(r, art) or r['Новый/БУ'] == 'Новый': donor = None   # 27.11: новая деталь не «снята с» донора
     L.append('<p><strong>Состояние и комплектность</strong><br>' + '<br>'.join(lines + ([donor] if donor else [])) + '</p>')
-    if comp:
-        fl = []
-        for x in comp.split('\n'):
-            p = x.split('|'); fl.append(clean(f'BMW {p[1]} {p[2]}'))
-        L.append('<p><strong>Подходит для</strong><br>' + '<br>'.join(esc(x) for x in fl) + '</p>')
+    L.append(SELL)
     L.append(POLICY_HTML)   # 24.11: строка про VIN вошла в блок «Покупайте спокойно»
     return ' '.join(L)
 
@@ -438,7 +439,7 @@ def process_image(raw, art, k, max_side=1280, dup=False):
     out = io.BytesIO(); im.save(out, 'JPEG', quality=88, optimize=True, progressive=True)
     return out.getvalue()
 
-def http_get(url, timeout=60):
+def http_get(url, timeout=10):   # 18.12: один из IP export-content.baz-on.ru не отвечает — 60 с на каждый такой адрес растягивали цикл на часы
     import urllib.request
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
     with urllib.request.urlopen(req, timeout=timeout) as f: return f.read()
@@ -479,12 +480,13 @@ def cmd_sync(args):
                     note = (f' [снижение {round(100 - 100 * p / it["price"])}%: массовая переоценка в базе — так же стоят ещё {eq} шт.]' if eq
                             else f' [ВНИМАНИЕ снижение {round(100 - 100 * p / it["price"])}%: одиночное, похожих по такой цене в базе нет — проверьте Bazon]')
                 price.append(f"№{a} {it['title']}: {it['price']} → {p}{note}"); it['price'] = p
-            if it['price'] < CFG['min_price']:   # 15.12: все объявления не дешевле min_price — снимаем, место займёт новая позиция (topup)
-                it['status'] = 'removed'; it['removed'] = TODAY; cheap.append(f"№{a} {it['title']} ({it['price']} ₽)")
             continue
         # нет в прайсе: продано, если было в прошлом прайсе или дороже порога выгрузки (дешёвые Bazon иногда не выгружает)
         if a in prev or it['price'] > CFG.get('bazon_hidden_below', 6400):
             it['status'] = 'sold'; it['sold'] = TODAY; sold.append(f"№{a} {it['title']} ({it['price']} ₽)")
+    for a, it in st['items'].items():   # 18.12: порог мог вырасти (config min_price) — снимаем всё дешевле, topup заменит
+        if it['status'] in ('new', 'active') and it['price'] < CFG['min_price']:
+            it['status'] = 'removed'; it['removed'] = TODAY; cheap.append(f"№{a} {it['title']} ({it['price']} ₽)")
     if sold: log(st, 'Продано/снято: ' + '; '.join(sold))
     if price: log(st, 'Цены: ' + '; '.join(price))
     if cheap: log(st, f"Снято: цена ниже {CFG['min_price']} ₽: " + '; '.join(cheap))
