@@ -38,7 +38,9 @@ def main():
     rep = A.req(f'/autoload/v2/reports/{rid}')
     secs = {}
     for s in (rep.get('section_stats') or {}).get('sections', []): secs[s['slug']] = s.get('count', 0)
-    bad = rep.get('status') == 'error' or secs.get('without_id', 0) > 0
+    # 19.12: error только с событием 307 «пропущена, получена более новая версия» — Авито взял наш ручной запуск, это не сбой
+    skipped = rep.get('status') == 'error' and rep.get('events') and all(e.get('code') == 307 for e in rep['events'])
+    bad = (rep.get('status') == 'error' and not skipped) or secs.get('without_id', 0) > 0
     new_report = rid not in h['reports_seen']
     if new_report: h['reports_seen'] = (h['reports_seen'] + [rid])[-20:]
 
