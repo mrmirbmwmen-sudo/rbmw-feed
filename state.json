@@ -1688,11 +1688,12 @@
    "status": "active",
    "added": "2026-12-01",
    "price": 230000,
-   "title": "Салон комфорт оригинал BMW G05 Рестайлинг BMW X5",
+   "title": "Салон комфорт оригинал BMW X5 G05 LCI",
    "oem": "52108493243",
    "photos": 10,
    "dup": true,
-   "first_feed": "2026-12-01"
+   "first_feed": "2026-12-01",
+   "title_prev": "Салон комфорт оригинал BMW G05 Рестайлинг BMW X5"
   },
   "25749": {
    "status": "active",
@@ -3443,11 +3444,12 @@
    "status": "active",
    "added": "2026-12-06",
    "price": 49000,
-   "title": "Комплект Harman Kardon оригинал BMW G16 BMW M850i",
+   "title": "Комплект Harman Kardon оригинал BMW M850i G16",
    "oem": "65125A38AB8",
    "photos": 10,
    "dup": true,
-   "first_feed": "2026-12-06"
+   "first_feed": "2026-12-06",
+   "title_prev": "Комплект Harman Kardon оригинал BMW G16 BMW M850i"
   },
   "15587": {
    "status": "active",

@@ -161,7 +161,20 @@ def make_title(r):
             if len(t) + 1 + len(suf) <= 50: t = t + ' ' + suf; break
     comp = '\n'.join(compat_lines(r))
     t = text.add_bodies(t, comp)
-    return re.sub(r' (цвет .+?) (20[12]\d)$', r' \2 \1', t)   # год перед цветом
+    return tidy_title(re.sub(r' (цвет .+?) (20[12]\d)$', r' \2 \1', t))   # год перед цветом
+
+def tidy_title(t):
+    """19.12: «Салон комфорт оригинал BMW G05 Рестайлинг BMW X5» → «Салон комфорт оригинал BMW X5 G05 LCI»:
+    BMW один раз, «Рестайлинг» → LCI, модель (X5, M850i, 8 серия) перед кузовами, без повторов слов."""
+    t = re.sub(r'(?i)\bрестайлинг\b', 'LCI', t)
+    w = t.split()
+    if 'BMW' not in w: return t
+    bi = w.index('BMW'); head, tail = w[:bi], [x for x in w[bi + 1:] if x != 'BMW']
+    tail = list(dict.fromkeys(tail)) if len(set(tail)) < len(tail) else tail
+    fb = next((k for k, x in enumerate(tail) if re.fullmatch(r'[EFGIU]\d\d', x)), None)
+    mi = next((k for k, x in enumerate(tail) if re.fullmatch(r'(?i)[XMZ]\d{1,3}[a-z]{0,2}|XM|i[3-8]', x)), None)
+    if fb is not None and mi is not None and mi > fb: tail.insert(fb, tail.pop(mi))
+    return ' '.join(head + ['BMW'] + tail)
 
 def dup_title(r):
     """01.12: позиция стоит и у коллеги — заголовок должен отличаться: «<деталь> оригинал BMW …», кузова в обратном порядке."""
@@ -187,7 +200,7 @@ def dup_title(r):
         if fc: tail = tail[fc:]
         new = ' '.join(head + ['оригинал', 'BMW'] + tail)
         while len(new) > 50 and len(tail) > 1: tail.pop(); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
-    return new if len(new) <= 50 else text.fit50(t, 'оригинал')
+    return tidy_title(new if len(new) <= 50 else text.fit50(t, 'оригинал'))
 
 def esc(t): return html.escape(t, quote=False)
 
@@ -260,6 +273,7 @@ def make_desc(r, art, title):
     # 15.12 правило руководства: в первых строках описания без знаков (запятые, косые, скобки) — «б/у» убираем, состояние есть в параметрах
     syn = list(dict.fromkeys(y for y in (re.sub(r'\s+', ' ', re.sub(r'(?i)\s*\bб/у\b|[,/()\[\];:«»"—–]', ' ', x)).strip() for x in syn)
                              if y and y.lower() != title.lower()))
+    syn = list(dict.fromkeys(re.sub(r'(?i)\b(\w+)( \1\b)+', r'\1', x) for x in syn))
     # первая строка = заголовок дословно (правило руководства); 21.11 вечер: артикул жирным после строк синонимов
     L = ['<p><strong>' + esc(title) + '</strong>' + ''.join('<br>' + esc(x) for x in syn) + '<br><strong>Артикул товара №' + art + '</strong></p>']
     if text.is_door(title): L.append(text.DOORNOTE)
@@ -269,19 +283,15 @@ def make_desc(r, art, title):
         cond = ('Новая' if r['Новый/БУ'] == 'Новый' else 'Б/у') + ' запчасть, не оригинал' + (f' (производитель {esc(mk)})' if mk and mk != 'BMW' else ' (аналог)')
     sell = [cond + ' в наличии в Москве']
     if delivery(title): sell.append('Отправка по России через Авито Доставку')
-    # 18.12: порядок как в образце руководства — номер и кросс-номера, применяемость, затем состояние и условия
+    # 19.12: владелец одобрил прежний порядок блоков (условия → номер → состояние → подходит для → гарантии) — не менять без согласования
+    L.append('<p>' + '<br>'.join(sell) + '</p>')
+    L.append(text.KOMPL)
     nums = oem_list(r)
     info = []
     if nums: info.append(('Номер детали BMW ' if is_orig(r, art) else 'Заменяет оригинальный номер BMW ') + esc(nums[0]))
     cross = [x for x in nums[1:] if len(x) >= 7 and x != nums[0]][:5]
     if cross: info.append('Кросс-номера ' + esc(' '.join(dict.fromkeys(cross))))
     if info: L.append('<p>' + '<br>'.join(info) + '</p>')
-    if comp:
-        fl = []
-        for x in comp.split('\n'):
-            p = x.split('|'); fl.append(clean(f'BMW {p[1]} {p[2]}'))
-        L.append('<p><strong>' + esc(re.split(r'(?i)\s+BMW\b', title, 1)[0]) + ' подходит для</strong><br>' + '<br>'.join(esc(x) for x in fl) + '</p>')
-    SELL = '<p>' + '<br>'.join(sell) + '</p>'
     com = r['Комментарий'].replace('\\n', '\n')
     # блок применяемости Bazon выводим отдельно («Подходит для»); 21.11: и когда комментарий с него начинается
     com = re.split(r'(?i)(?:^|\n\s*\n)\s*' + re.escape(r['Наименование'].strip()) + r'\s+подходит', com)[0]
@@ -296,7 +306,11 @@ def make_desc(r, art, title):
     if r['Год']: donor += f' {esc(r["Год"])} года выпуска'
     if not is_orig(r, art) or r['Новый/БУ'] == 'Новый': donor = None   # 27.11: новая деталь не «снята с» донора
     L.append('<p><strong>Состояние и комплектность</strong><br>' + '<br>'.join(lines + ([donor] if donor else [])) + '</p>')
-    L.append(SELL)
+    if comp:
+        fl = []
+        for x in comp.split('\n'):
+            p = x.split('|'); fl.append(clean(f'BMW {p[1]} {p[2]}'))
+        L.append('<p><strong>Подходит для</strong><br>' + '<br>'.join(esc(x) for x in fl) + '</p>')
     L.append(POLICY_HTML)   # 24.11: строка про VIN вошла в блок «Покупайте спокойно»
     return ' '.join(L)
 
