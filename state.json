@@ -5685,23 +5685,25 @@
    "status": "active",
    "added": "2026-12-18",
    "price": 22400,
-   "title": "Блок управления ICAM2 оригинал BMW GT G32 G12 G11",
+   "title": "Блок управления камерой оригинал BMW GT G32 G12",
    "dup": true,
    "oem": "66515A4F523",
    "photos": 8,
    "replaces": "3698",
-   "first_feed": "2026-12-18"
+   "first_feed": "2026-12-18",
+   "title_prev": "Блок управления ICAM2 оригинал BMW GT G32 G12 G11"
   },
   "19845": {
    "status": "active",
    "added": "2026-12-18",
    "price": 20000,
-   "title": "Датчик Smart Opener оригинал BMW X4 G02 LCI 2023",
+   "title": "Датчик SMART Opener оригинал BMW X4 G02 LCI 2023",
    "dup": true,
    "oem": "61358494949",
    "photos": 9,
    "replaces": "13794",
-   "first_feed": "2026-12-18"
+   "first_feed": "2026-12-18",
+   "title_prev": "Датчик Smart Opener оригинал BMW X4 G02 LCI 2023"
   },
   "21624": {
    "status": "active",
@@ -6312,12 +6314,13 @@
    "status": "active",
    "added": "2026-12-18",
    "price": 24000,
-   "title": "Блок управления ICAM2 оригинал BMW X4 G02 LCI G22",
+   "title": "Блок управления камерой оригинал BMW X4 G02 LCI",
    "dup": true,
    "oem": "66535A7C9B0",
    "photos": 7,
    "replaces": "19844",
-   "first_feed": "2026-12-18"
+   "first_feed": "2026-12-18",
+   "title_prev": "Блок управления ICAM2 оригинал BMW X4 G02 LCI G22"
   },
   "15396": {
    "status": "active",
@@ -6472,11 +6475,12 @@
    "status": "active",
    "added": "2026-12-19",
    "price": 28000,
-   "title": "Блок управления ICAM2 оригинал BMW 540I G30 G12",
+   "title": "Блок управления камерой оригинал BMW 540I G30 G12",
    "oem": "66516997701",
    "photos": 8,
    "dup": true,
-   "first_feed": "2026-12-19"
+   "first_feed": "2026-12-19",
+   "title_prev": "Блок управления ICAM2 оригинал BMW 540I G30 G12"
   },
   "15312": {
    "status": "active",

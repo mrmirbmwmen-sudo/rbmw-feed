@@ -40,7 +40,8 @@ def gender(w):
 # АКПП, DME, ACC, LCI он оставляет. Заменяем такие сокращения словами.
 AVITO_LOWER=[(r'(?i)\bблок управления ЭБУ ADCAM\b','Блок камеры ассистентов'),(r'(?i)\bЭБУ ADCAM\b','блок камеры ассистентов'),
              (r'(?i)\bKaFAS\b','лобового стекла'),(r'\bОГ\b','выхлопных газов'),(r'\s*\bЭБУ\b',''),(r'\bДВС\b','двигателя'),(r'(?i)\bADCAM\b','ассистентов'),
-             (r'\bТНВД\b','Насос высокого давления'),(r'(?i)\bBOWERS\s+(?:&\s+|AND\s+)?WILKINS\b','Bowers Wilkins')]   # 15.12: ТНВД→тнвд, BOWERS WILKINS→строчные
+             (r'\bТНВД\b','Насос высокого давления'),(r'(?i)\bBOWERS\s+(?:&\s+|AND\s+)?WILKINS\b','Bowers Wilkins'),
+             (r'(?i)\bблок управления ICAM\d*\b','Блок управления камерой'),(r'(?i)\bICAM\d*\b','камеры'),(r'(?i)\bSmart\s+Opener\b','SMART Opener')]   # 19.12: ICAM2→icam2, Smart→SMART   # 15.12: ТНВД→тнвд, BOWERS WILKINS→строчные
 def avito_case(t):
     for p,r in AVITO_LOWER: t=re.sub(p,r,t)
     t=re.sub(r'\s+',' ',t).strip()
