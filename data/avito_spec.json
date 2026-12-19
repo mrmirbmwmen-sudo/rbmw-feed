@@ -383,7 +383,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -897,7 +897,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -1392,7 +1392,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -1896,7 +1896,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -2386,7 +2386,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -2876,7 +2876,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -3379,7 +3379,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -3869,7 +3869,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -4359,7 +4359,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -4871,7 +4871,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -5361,7 +5361,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -5851,7 +5851,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -6300,7 +6300,7 @@
 "values": []
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },
@@ -6753,7 +6753,7 @@
 ]
 },
 "Страна происхождения товара": {
-"req": false,
+"req": true,
 "dep": false,
 "values": []
 },

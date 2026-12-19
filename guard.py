@@ -116,15 +116,19 @@ def main():
     # 5. утренняя самопроверка
     if NOW.hour == 9:
       try:   # 18.12: статистика Авито часто 429/504 — сводка не должна ронять самопроверку
-        adv = A.advance()
-        S = A.stats_v2(A.uid(), (NOW.date() - datetime.timedelta(days=2)).isoformat(), NOW.date().isoformat())
-        spend3 = sum(v.get('allSpending', 0) for v in S.values()) / 100
-        per_day = spend3 / 3 if spend3 else 0
-        days = adv / per_day if per_day else None
+        try: adv = A.advance()   # 19.12: /cpa/v3/balanceInfo тоже бывает 429 сразу после шага check
+        except Exception as e: adv = None; msgs.append(f'аванс не получен (API Авито: {e})')
+        try:   # 19.12: /stats/v2 отвечает 429 сутками — без расхода сводку всё равно собираем
+            S = A.stats_v2(A.uid(), (NOW.date() - datetime.timedelta(days=2)).isoformat(), NOW.date().isoformat())
+            spend3 = sum(v.get('allSpending', 0) for v in S.values()) / 100
+            per_day = spend3 / 3 if spend3 else 0
+        except Exception as e:
+            per_day = None; msgs.append(f'расход за 3 дня не получен (статистика Авито: {e})')
+        days = adv / per_day if per_day and adv is not None else None
         pool = len(rbmw.eligible(rbmw.load_csv(rbmw.CSV_NEW), st))
         msgs.append(f"Утренняя самопроверка: в файле {len(ours)}, активных на Авито {len(on_avito & ours)}; "
                     f"последний отчёт Авито — {rep.get('status')}; пул от {rbmw.CFG['min_price']} ₽ — {pool} поз.; "
-                    f"аванс {adv:.0f} ₽, расход ~{per_day:.0f} ₽/день" + (f", хватит на ~{days:.1f} дн." if days else ''))
+                    + (f"аванс {adv:.0f} ₽" if adv is not None else 'аванс —') + (f", расход ~{per_day:.0f} ₽/день" if per_day is not None else '') + (f", хватит на ~{days:.1f} дн." if days else ''))
         if days is not None and days < 5: msgs.append(f'ВНИМАНИЕ баланса Авито хватит примерно на {days:.1f} дн. — пополните аванс')
       except Exception as e:
         msgs.append(f'утренняя сводка не собрана (API Авито: {e})')
