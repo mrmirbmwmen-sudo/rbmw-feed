@@ -309,7 +309,7 @@
    "price": 60000,
    "title": "Крыло переднее левое BMW X6 G06 LCI цвет A96 белый",
    "oem": "41008737621",
-   "photos": 8,
+   "photos": 0,
    "first_feed": "2026-11-19",
    "title_prev": "Крыло переднее левое BMW X6 G06 LCI F96 2023",
    "sold": "2026-12-15"
@@ -1507,7 +1507,7 @@
    "price": 850000,
    "title": "Двигатель оригинал BMW M2 G87 S58 2024",
    "oem": "11005A16BE3",
-   "photos": 10,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-01",
    "sold": "2026-12-15"
@@ -1792,7 +1792,7 @@
    "price": 200000,
    "title": "АКПП оригинал BMW X5 G05 LCI G09 G70 2024",
    "oem": "24005A9B2D5",
-   "photos": 10,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-01",
    "sold": "2026-12-15"
@@ -2499,7 +2499,7 @@
    "price": 80000,
    "title": "Сажевый фильтр оригинал BMW X5 G05 LCI G09 B58",
    "oem": "18325A1A022",
-   "photos": 9,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-03",
    "sold": "2026-12-15"
@@ -2641,7 +2641,7 @@
    "price": 50000,
    "title": "Катализатор оригинал BMW M2 G87 G83 G82 G81 S58",
    "oem": "18328468988",
-   "photos": 7,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-04",
    "sold": "2026-12-15"
@@ -2672,7 +2672,7 @@
    "price": 110000,
    "title": "Бампер передний M Sport оригинал BMW X5 G05 LCI",
    "oem": "51115A45331",
-   "photos": 10,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-04",
    "sold": "2026-12-15"
@@ -2909,7 +2909,7 @@
    "price": 50000,
    "title": "Катализатор оригинал BMW M2 G87 G83 G82 G81 S58",
    "oem": "18328468987",
-   "photos": 9,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-05",
    "sold": "2026-12-15"
@@ -3531,7 +3531,7 @@
    "price": 50000,
    "title": "Катализатор оригинал BMW X3 G01 G31 G30 G23 B48",
    "oem": "18329797597",
-   "photos": 8,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-07",
    "sold": "2026-12-15"
@@ -3606,7 +3606,7 @@
    "price": 70000,
    "title": "Фара светодиодная правая оригинал BMW X5 G05 LCI",
    "oem": "63115A783B4",
-   "photos": 10,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-07",
    "sold": "2026-12-15"
