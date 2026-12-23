@@ -549,9 +549,12 @@ def eligible(cur, st, colleague=False):
         if c5 not in ('AUDIO', 'FARKOP') and a not in APPL and not any(x in COMPAT_OK for x in compat_lines(r)): continue   # без проверенной применяемости Авито не опубликует
         o = oem_list(r)
         if o and norm(o[0]) in used_oem: continue
-        if (r['Наименование'].strip().lower(), r['Кузов'].strip()) in used_nb: continue
-        if _tk(dup_title(r) if colleague else make_title(r)) in used_title: continue
+        # 23.12 владелец: правило «наименование + кузов» снято — берём всё от 20 000 ₽, заголовок/фото/описание должны отличаться
         if colleague and dup_title(r) == make_title(r): continue   # заголовок не получается сделать отличным от коллеги — не берём
+        t1 = dup_title(r) if colleague else make_title(r)
+        if _tk(t1) not in used_title: r['_title'], r['_dup'] = t1, colleague
+        elif not colleague and _tk(dup_title(r)) not in used_title: r['_title'], r['_dup'] = dup_title(r), True   # такое же наименование уже стоит — другой заголовок и сильнее изменённые фото
+        else: continue
         out.append(r)
     if CFG.get('pick_by_demand'):
         out.sort(key=lambda r: (-demand_score(r), -num(r['Цена'])))   # 24.11: по ожидаемому спросу (data/demand.json)
@@ -589,14 +592,14 @@ def cmd_pick(args):
         if r in got: continue
         o = norm(oem_list(r)[0]) if oem_list(r) else ''
         if o and o in oems: continue
-        if _tk(dup_title(r) if r['Артикул'].strip() in coll0 or r['Артикул'].strip() in prio else make_title(r)) in titles: continue
+        if _tk(r.get('_title') or make_title(r)) in titles: continue
         if names[r['Наименование']] >= 1 or bodies[donor_body(r)] >= max(3, n // 3): continue
         got.append(r); names[r['Наименование']] += 1; bodies[donor_body(r)] += 1; oems.add(o)
-        titles.add(_tk(dup_title(r) if r['Артикул'].strip() in coll0 or r['Артикул'].strip() in prio else make_title(r)))
+        titles.add(_tk(r.get('_title') or make_title(r)))
     coll = colleague_set(); nd = 0
     for r in got:
-        a = r['Артикул'].strip(); dup = a in coll or a in prio; nd += dup
-        st['items'][a] = {'status': 'new', 'added': TODAY, 'price': int(num(r['Цена'])), 'title': dup_title(r) if dup else make_title(r),
+        a = r['Артикул'].strip(); dup = a in coll or a in prio or bool(r.get('_dup')); nd += (a in coll)
+        st['items'][a] = {'status': 'new', 'added': TODAY, 'price': int(num(r['Цена'])), 'title': r.get('_title') or (dup_title(r) if dup else make_title(r)),
                           'oem': oem_list(r)[0] if oem_list(r) else '', 'photos': 0}
         if dup: st['items'][a]['dup'] = True
     log(st, f'Добавлено в очередь {len(got)}' + (f', из них с аккаунтов коллеги {nd}' if nd else '') + f' (в пуле осталось {len(pool) - len(got)})')
