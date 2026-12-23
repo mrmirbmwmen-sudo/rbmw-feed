@@ -255,9 +255,16 @@ def synonyms(r, title, bb):
     extra.append(f'{name} BMW {tail}')
     if len(bb) > 1: extra += [f'{name} BMW {ms} {bb[0]}', f'{name} BMW {bb[0]}']
     if ms: extra.append(f'{name} BMW {ms}')
+    # 23.12: MINI и др. марки из применяемости Bazon (у них нет серии/кода/года) — добираем до 4 строк маркой и моделью
+    for ln in compat_lines(r):
+        f = (ln.split('|') + ['', ''])[:2]
+        mk, md = f[0].strip(), f[1].strip()
+        if mk and mk.upper() != 'BMW':
+            extra += [f'{name} {mk} {tail}', f'{name} {mk} {md} {tail}', f'{name} {mk} {md}']
+    extra.append(f'{name} {tail}')
     seen = {x.lower() for x in out} | {title.lower()}
     for x in extra:
-        x = re.sub(r'\s+', ' ', x).strip()
+        x = re.sub(r'(?i)\b(\w+)( \1\b)+', r'\1', re.sub(r'\s+', ' ', x).strip())
         if len(out) >= 4: break
         if x.lower() not in seen: out.append(x); seen.add(x.lower())
     return out[:4]
