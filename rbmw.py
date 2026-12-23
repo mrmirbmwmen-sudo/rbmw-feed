@@ -60,6 +60,9 @@ COMPAT = json.load(open(P('data', 'compat.json'), encoding='utf-8'))
 # 19.11: «4 серия Gran Coupe|G26» и подобные редкие строки дали ошибку «Поколение: значение не найдено».
 COMPAT_OK = set(json.load(open(P('data', 'compat_ok.json'), encoding='utf-8')))
 MAX_COMPAT = 10
+# 23.12 решение владельца: не ориентируемся на коллегу. Применяемость — по Академии BMW (номер из карточки Базона),
+# названия поколений — из официального каталога Авито (Autocatalog.xml). {артикул: [строки CompatibleCars]}
+APPL = json.load(open(P('data', 'appl_verified.json'), encoding='utf-8')) if os.path.exists(P('data', 'appl_verified.json')) else {}
 LCI_YEAR = {'G05': 2023, 'G06': 2023, 'G07': 2022, 'F95': 2023, 'F96': 2023, 'F97': 2021, 'F98': 2021,
             'G01': 2021, 'G02': 2021, 'G87': 2024, 'G80': 2024, 'G81': 2024, 'G82': 2024, 'G83': 2024,
             'G30': 2020, 'G31': 2020, 'G11': 2019, 'G12': 2019}
@@ -86,6 +89,7 @@ def fit_bodies(r):
     return out
 
 def compat_lines(r, verified=True):
+    if r.get('Артикул', '').strip() in APPL: return APPL[r['Артикул'].strip()][:MAX_COMPAT]
     b = donor_body(r); L = []
     def add(x):
         if x and (x in COMPAT_OK or not verified) and x not in L and len(L) < MAX_COMPAT: L.append(x)
@@ -535,7 +539,7 @@ def eligible(cur, st, colleague=False):
         if re.search(r'фаркоп|прицепн|рейлинг|багажник на крыш', r['Наименование'].lower()): continue   # нет принятого Авито листа в нашей книге
         if CFG.get('exclude_name_re') and re.search(CFG['exclude_name_re'], r['Наименование'], re.I): continue   # 24.11: напр. подушки безопасности — до решения владельца
         if CFG.get('only_bodies') and donor_body(r) not in CFG['only_bodies']: continue
-        if c5 not in ('AUDIO', 'FARKOP') and not any(x in COMPAT_OK for x in compat_lines(r)): continue   # без проверенной применяемости Авито не опубликует
+        if c5 not in ('AUDIO', 'FARKOP') and a not in APPL and not any(x in COMPAT_OK for x in compat_lines(r)): continue   # без проверенной применяемости Авито не опубликует
         o = oem_list(r)
         if o and norm(o[0]) in used_oem: continue
         if (r['Наименование'].strip().lower(), r['Кузов'].strip()) in used_nb: continue
