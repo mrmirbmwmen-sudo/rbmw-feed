@@ -677,7 +677,7 @@ def uniq_titles(st):
     (разные номера) различаем концовкой номера детали — так было и раньше на Авито (напр. «... F95 F96 8091187»)."""
     g = collections.defaultdict(list)
     for a, i in st['items'].items():
-        if i['status'] in ('new', 'active'): g[_tk(i['title'])].append(a)
+        if i['status'] in ('new', 'active') and not i.get('title_keep'): g[_tk(i['title'])].append(a)   # 24.12: title_keep — заголовок задан владельцем, не трогаем
     fixed = []
     for t, arts in g.items():
         if len(arts) < 2: continue
@@ -712,7 +712,7 @@ def cmd_build(args):
         title = it['title']; titles[title.lower()] += 1
     for a, it, r, urls in rows:
         title = it['title']
-        if titles[title.lower()] > 1:       # одинаковые заголовки: кузовным — цвет, остальным — 7 цифр номера
+        if titles[title.lower()] > 1 and not it.get('title_keep'):       # одинаковые заголовки: кузовным — цвет, остальным — 7 цифр номера
             if text.BODY.match(title) and r['Цвет']: ex = 'цвет ' + r['Цвет'].split('/')[0].split('_')[0].split()[0]
             else: ex = norm(it['oem'])[-7:]
             if ex and ex.lower() not in title.lower(): title = text.fit50(title, ex)

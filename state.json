@@ -470,10 +470,12 @@
    "status": "active",
    "added": "2026-11-20",
    "price": 30000,
-   "title": "Селектор АКПП BMW X7 G07 LCI G05 G06 2023 5A9CB19",
+   "title": "Селектор АКПП Хрусталь BMW X7 G07 LCI G05 G06 2023",
    "oem": "61315A9CB19",
    "photos": 7,
-   "first_feed": "2026-11-20"
+   "first_feed": "2026-11-20",
+   "title_prev": "Селектор АКПП BMW X7 G07 LCI G05 G06 2023 5A9CB19",
+   "title_keep": true
   },
   "17499": {
    "status": "removed",
@@ -529,10 +531,12 @@
    "status": "active",
    "added": "2026-11-21",
    "price": 30000,
-   "title": "Селектор АКПП BMW X7 G07 LCI G05 G06 2023 5A6AEE5",
+   "title": "Селектор АКПП Хрусталь BMW X7 G07 LCI G05 G06 2023",
    "oem": "61315A6AEE5",
    "photos": 7,
-   "first_feed": "2026-11-21"
+   "first_feed": "2026-11-21",
+   "title_prev": "Селектор АКПП BMW X7 G07 LCI G05 G06 2023 5A6AEE5",
+   "title_keep": true
   },
   "19225": {
    "status": "active",
