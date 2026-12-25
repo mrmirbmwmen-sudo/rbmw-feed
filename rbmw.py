@@ -630,16 +630,34 @@ def cmd_topup(args):
     save_state(st)
 
 
+def _photo_ok(f): return os.path.exists(f) and os.path.getsize(f) >= 1024
+
 def cmd_photos(args):
-    st = load_state(); cur = load_csv(CSV_NEW); ok = fail = 0
+    st = load_state(); cur = load_csv(CSV_NEW); ok = fail = 0; fixed = []
+    # 25.12: пустые файлы (0 байт — обработка падала после open) перекачиваем; Авито давал 1304 «По ссылке нет фото»
+    for a, it in st['items'].items():
+        if it['status'] not in ('new', 'active') or not it.get('photos') or it.get('feed') or a not in cur: continue
+        urls = photos_of(cur[a])[:10]
+        if it.get('dup') and len(urls) >= 2: urls = [urls[1], urls[0]] + urls[2:]
+        for k in range(it['photos']):
+            dst = P('photos', f'{a}_{k}.jpg')
+            if _photo_ok(dst) or k >= len(urls): continue
+            try:
+                data = process_image(http_get(urls[k]), a, k, dup=bool(it.get('dup')))
+                if len(data) >= 1024: open(dst, 'wb').write(data); fixed.append(f'{a}_{k}')
+            except Exception as e: print('фото не перекачалось', a, k, e)
+    if fixed: print(f'перекачаны пустые фото ({len(fixed)}): ' + ', '.join(fixed))
     for a, it in st['items'].items():
         if it['status'] not in ('new', 'active') or it.get('photos') or a not in cur: continue
         urls = photos_of(cur[a])[:10]; done = 0
         if it.get('dup') and len(urls) >= 2: urls = [urls[1], urls[0]] + urls[2:]   # другое первое фото, чем у коллеги
         for k, u in enumerate(urls):
             dst = P('photos', f'{a}_{k}.jpg')
-            if not os.path.exists(dst):
-                try: open(dst, 'wb').write(process_image(http_get(u), a, k, dup=bool(it.get('dup'))))
+            if not _photo_ok(dst):
+                try:
+                    data = process_image(http_get(u), a, k, dup=bool(it.get('dup')))   # 25.12: пишем только готовое фото
+                    if len(data) < 1024: raise ValueError('пустое фото')
+                    open(dst, 'wb').write(data)
                 except Exception as e: print('фото не скачалось', a, u, e); continue
             done += 1
         if done: it['photos'] = done; ok += 1
