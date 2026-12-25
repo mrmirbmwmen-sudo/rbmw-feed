@@ -1,7 +1,7 @@
 """Показатели, из которых складывается «Уровень сервиса» Авито (сам уровень через API не отдаётся):
 скорость ответа в чатах, неотвеченные покупатели, рейтинг и отзывы (новые и без ответа продавца).
 Запуск: python3 service.py [дней=7]. Пишет out/service.json и печатает сводку; строки «ВНИМАНИЕ» — для оповещения."""
-import datetime, json, os, statistics, sys, time
+import datetime, json, os, re, statistics, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analytics as a
 
@@ -46,6 +46,11 @@ def main():
                     if WORK[0] <= msk(pending).hour < WORK[1]: waits_work.append(w)
                     if w > 60 and WORK[0] <= msk(pending).hour < WORK[1]: late.append(f'{title} — {int(w // 60)} ч {int(w % 60)} мин ({msk(pending):%d.%m %H:%M})')
                 pending = None
+        # 25.12: последняя реплика покупателя — вежливое завершение («спасибо», «ок», «понял») → ответ не нужен, не считаем ожидающим
+        last = ms[-1] if ms else {}
+        ltxt = (((last.get('content') or {}).get('text')) or '').strip().lower()
+        if pending is not None and last.get('author_id') != u and re.fullmatch(r'(спасибо|спс|благодарю|ок|окей|ok|хорошо|понял[а]?|ясно|принято|договорились|до свидания|👍|🙏)[\s.!)]*', ltxt):
+            pending = None
         if pending is not None and now - pending > 30 * 60:
             unanswered.append(f'{title} — ждёт {int((now - pending) // 3600)} ч {int((now - pending) % 3600 // 60)} мин')
         time.sleep(0.3)
