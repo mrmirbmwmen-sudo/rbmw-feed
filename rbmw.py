@@ -125,11 +125,9 @@ def color_suffixes(r):
     if m:
         code = m.group(1)
         ru = next((v for k, v in PAINT_RU if re.search(k, c, re.I)), PAINT_CODE.get(code, ''))
-        out = [f'цвет {code} {ru}'] if ru else []
-        if ru and ' ' in ru: out.append(f'цвет {code} {ru.split()[0]}')
-        return out + [f'цвет {code}']
+        return [code]   # 25.12 владелец: без слова «цвет», только код цвета
     ru = re.split(r'[/(]', c)[0].strip().lower()
-    return [f'цвет {ru}'] if re.fullmatch(r'[а-яё -]{3,25}', ru) else []
+    return [ru] if re.fullmatch(r'[а-яё -]{3,25}', ru) else []
 
 BODY_COLOR = [(r'(?i)сапфир|sapphire|carbon.?schwarz|черн|schwarz|black|\b(475|416|668|P95)\b', 'Черный'),
               (r'(?i)бел|weiss|white|\b(300|A96|C3Z)\b', 'Белый'), (r'(?i)сер(ый|ая|ое)|grau|grey|gray|\b(C4P|C4W|A90)\b', 'Серый'),
@@ -140,7 +138,7 @@ def body_color(r, title):
     """18.12: параметр «Цвет кузова» (фильтр Авито) из цвета Bazon, иначе из «цвет …» в заголовке; карбон и прочее — «Другой цвет»."""
     src = re.sub(r'[_/]', ' ', r.get('Цвет', '') or '').strip()
     if not src:
-        m = re.search(r'(?i)\bцвет\s+(.+)$', title); src = m.group(1) if m else ''
+        src = title   # 25.12: в заголовке только код цвета (475, C3Z…)
     if not src: return None
     return next((v for k, v in BODY_COLOR if re.search(k, src)), 'Другой цвет')
 
@@ -184,27 +182,27 @@ def dup_title(r):
     """01.12: позиция стоит и у коллеги — заголовок должен отличаться: «<деталь> оригинал BMW …», кузова в обратном порядке."""
     t = make_title(r)
     w = t.split(); bi = w.index('BMW') if 'BMW' in w else None
-    if bi is None: return text.fit50(t, 'оригинал')
+    if bi is None: return t
     head, tail = w[:bi], w[bi + 1:]
     codes = [x for x in tail if re.fullmatch(r'[EFGIU]\d\d', x)]
     if len(codes) > 1:                                   # первый кузов (донор) остаётся первым, остальные — в обратном порядке
         pos = [k for k, x in enumerate(tail) if re.fullmatch(r'[EFGIU]\d\d', x)][1:]
         for k, x in zip(pos, reversed([tail[k] for k in pos])): tail[k] = x
-    new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+    new = ' '.join(head + ['BMW'] + tail)
     while len(new) > 50:
         idx = [k for k, x in enumerate(tail) if re.fullmatch(r'[EFGIU]\d\d|20[12]\d|LCI', x)]
         if len(idx) <= 1: break
-        tail.pop(idx[-1]); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+        tail.pop(idx[-1]); new = ' '.join(head + ['BMW'] + tail)
     while len(new) > 50 and 'цвет' in tail and tail[-1] != 'цвет' and not re.fullmatch(r'\w{3}', tail[-1]):   # «цвет 475 черный» → «цвет 475»
-        tail.pop(); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+        tail.pop(); new = ' '.join(head + ['BMW'] + tail)
     while len(new) > 50 and any(re.fullmatch(r'20[12]\d', x) for x in tail):                              # и год, если всё ещё длинно
-        tail.remove(next(x for x in tail if re.fullmatch(r'20[12]\d', x))); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
+        tail.remove(next(x for x in tail if re.fullmatch(r'20[12]\d', x))); new = ' '.join(head + ['BMW'] + tail)
     if len(new) > 50:                                   # длинные названия деталей: убрать модель (M5, X5), кузов остаётся
         fc = next((k for k, x in enumerate(tail) if re.fullmatch(r'[EFGIU]\d\d', x)), None)
         if fc: tail = tail[fc:]
-        new = ' '.join(head + ['оригинал', 'BMW'] + tail)
-        while len(new) > 50 and len(tail) > 1: tail.pop(); new = ' '.join(head + ['оригинал', 'BMW'] + tail)
-    return tidy_title(new if len(new) <= 50 else text.fit50(t, 'оригинал'))
+        new = ' '.join(head + ['BMW'] + tail)
+        while len(new) > 50 and len(tail) > 1: tail.pop(); new = ' '.join(head + ['BMW'] + tail)
+    return tidy_title(new if len(new) <= 50 else t)
 
 def esc(t): return html.escape(t, quote=False)
 
@@ -300,13 +298,13 @@ def make_desc(r, art, title):
     nums = oem_list(r)
     info = []
     if nums: info.append(('Номер детали BMW ' if is_orig(r, art) else 'Заменяет оригинальный номер BMW ') + esc(nums[0]))
-    cross = [x for x in nums[1:] if len(x) >= 7 and x != nums[0]][:5]
-    if cross: info.append('Кросс-номера ' + esc(' '.join(dict.fromkeys(cross))))
+    cross = list(dict.fromkeys(y for y in (x.replace(' ', '') for x in nums[1:]) if len(y) >= 7 and y != nums[0].replace(' ', '')))[:5]   # 25.12: «33 40 8098969» → один номер, не больше 5
+    if cross: info.append('Кросс-номера ' + esc(' '.join(cross)))
     if info: L.append('<p>' + '<br>'.join(info) + '</p>')
     com = r['Комментарий'].replace('\\n', '\n')
     # блок применяемости Bazon выводим отдельно («Подходит для»); 21.11: и когда комментарий с него начинается
     com = re.split(r'(?i)(?:^|\n\s*\n)\s*' + re.escape(r['Наименование'].strip()) + r'\s+подходит', com)[0]
-    lines = [esc(clean(x)) for x in com.split('\n') if x.strip()]
+    lines = [esc(clean(x)) for x in com.split('\n') if x.strip() and not re.search(r'(?i)гаранти', x)]   # 25.12: «гарантия» запрещена правилами
     lines = [soft_caps(re.sub(r'(?i)\s*\bв\s+сборе\b', '', x)) for x in lines if x]
     # 21.11: «Снято с BMW X5 xDrive50e G05 LCI B58B30S» — LCI после кузова, без повтора кода мотора из модели
     eng = r['Двигатель'].strip()
@@ -546,11 +544,11 @@ def eligible(cur, st, colleague=False):
         if re.search(r'фаркоп|прицепн|рейлинг|багажник на крыш', r['Наименование'].lower()): continue   # нет принятого Авито листа в нашей книге
         if CFG.get('exclude_name_re') and re.search(CFG['exclude_name_re'], r['Наименование'], re.I): continue   # 24.11: напр. подушки безопасности — до решения владельца
         if CFG.get('only_bodies') and donor_body(r) not in CFG['only_bodies']: continue
+        if re.fullmatch(r'[ER]\d\d', donor_body(r) or ''): continue   # 25.12: магазин — BMW от 2017 года, доноры E/R не берём
         if c5 not in ('AUDIO', 'FARKOP') and a not in APPL and not any(x in COMPAT_OK for x in compat_lines(r)): continue   # без проверенной применяемости Авито не опубликует
         o = oem_list(r)
         if o and norm(o[0]) in used_oem: continue
         # 23.12 владелец: правило «наименование + кузов» снято — берём всё от 20 000 ₽, заголовок/фото/описание должны отличаться
-        if colleague and dup_title(r) == make_title(r): continue   # заголовок не получается сделать отличным от коллеги — не берём
         t1 = dup_title(r) if colleague else make_title(r)
         if _tk(t1) not in used_title: r['_title'], r['_dup'] = t1, colleague
         elif not colleague and _tk(dup_title(r)) not in used_title: r['_title'], r['_dup'] = dup_title(r), True   # такое же наименование уже стоит — другой заголовок и сильнее изменённые фото
@@ -713,7 +711,7 @@ def cmd_build(args):
     for a, it, r, urls in rows:
         title = it['title']
         if titles[title.lower()] > 1 and not it.get('title_keep'):       # одинаковые заголовки: кузовным — цвет, остальным — 7 цифр номера
-            if text.BODY.match(title) and r['Цвет']: ex = 'цвет ' + r['Цвет'].split('/')[0].split('_')[0].split()[0]
+            if text.BODY.match(title) and r['Цвет']: ex = r['Цвет'].split('/')[0].split('_')[0].split()[0]
             else: ex = norm(it['oem'])[-7:]
             if ex and ex.lower() not in title.lower(): title = text.fit50(title, ex)
         c5, tag, val = category(r['Наименование'])
