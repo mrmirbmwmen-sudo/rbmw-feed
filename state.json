@@ -2709,7 +2709,10 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-04",
-   "title_prev": "Рулевая рейка оригинал BMW X5 G05 LCI G07 G06 2023"
+   "title_prev": "Рулевая рейка оригинал BMW X5 G05 LCI G07 G06 2023",
+   "photo_v": {
+    "3": "251225"
+   }
   },
   "14612": {
    "status": "active",
@@ -2775,7 +2778,10 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-04",
-   "title_prev": "Порог кузова правый оригинал BMW M2 G87 цвет"
+   "title_prev": "Порог кузова правый оригинал BMW M2 G87 цвет",
+   "photo_v": {
+    "2": "251225"
+   }
   },
   "27327": {
    "status": "sold",
@@ -2808,7 +2814,10 @@
    "photos": 6,
    "dup": true,
    "first_feed": "2026-12-04",
-   "title_prev": "Крыло переднее правое оригинал BMW X5 G05 цвет C4W"
+   "title_prev": "Крыло переднее правое оригинал BMW X5 G05 цвет C4W",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "9969": {
    "status": "active",
@@ -2830,7 +2839,10 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-04",
-   "title_prev": "Передняя панель оригинал BMW X3 G01 LCI 2022"
+   "title_prev": "Передняя панель оригинал BMW X3 G01 LCI 2022",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "20687": {
    "status": "active",
@@ -2841,7 +2853,10 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-04",
-   "title_prev": "Руль M Sport оригинал BMW X5 G05 LCI G12 G11 G32"
+   "title_prev": "Руль M Sport оригинал BMW X5 G05 LCI G12 G11 G32",
+   "photo_v": {
+    "3": "251225"
+   }
   },
   "25349": {
    "status": "active",
@@ -2863,7 +2878,10 @@
    "photos": 6,
    "dup": true,
    "first_feed": "2026-12-04",
-   "title_prev": "Крышка багажника оригинал BMW X6 G06 LCI цвет C4P"
+   "title_prev": "Крышка багажника оригинал BMW X6 G06 LCI цвет C4P",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "20639": {
    "status": "active",
@@ -2885,7 +2903,10 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-04",
-   "title_prev": "Блок цилиндров оригинал BMW X5 G05 G07 G06 G70 B57"
+   "title_prev": "Блок цилиндров оригинал BMW X5 G05 G07 G06 G70 B57",
+   "photo_v": {
+    "6": "251225"
+   }
   },
   "24075": {
    "status": "active",
@@ -2987,7 +3008,11 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-04",
-   "title_prev": "Бампер передний оригинал BMW XM G09 2023 цвет P95"
+   "title_prev": "Бампер передний оригинал BMW XM G09 2023 цвет P95",
+   "photo_v": {
+    "0": "251225",
+    "7": "251225"
+   }
   },
   "22197": {
    "status": "active",
@@ -3019,7 +3044,11 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Турбина оригинал BMW X5 G05 G06 G70 B57 2023"
+   "title_prev": "Турбина оригинал BMW X5 G05 G06 G70 B57 2023",
+   "photo_v": {
+    "4": "251225",
+    "9": "251225"
+   }
   },
   "24330": {
    "status": "active",
@@ -3052,7 +3081,10 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Торпеда оригинал BMW XM G09 2023"
+   "title_prev": "Торпеда оригинал BMW XM G09 2023",
+   "photo_v": {
+    "7": "251225"
+   }
   },
   "26877": {
    "status": "active",
@@ -3074,7 +3106,10 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Дверь боковая левая оригинал BMW M2 G87 цвет 475"
+   "title_prev": "Дверь боковая левая оригинал BMW M2 G87 цвет 475",
+   "photo_v": {
+    "4": "251225"
+   }
   },
   "27332": {
    "status": "active",
@@ -3096,7 +3131,11 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Зеркало боковое правое оригинал BMW X4 G02 LCI"
+   "title_prev": "Зеркало боковое правое оригинал BMW X4 G02 LCI",
+   "photo_v": {
+    "0": "251225",
+    "7": "251225"
+   }
   },
   "23285": {
    "status": "removed",
@@ -3119,7 +3158,12 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "АКПП оригинал BMW X5 F95 F96 F93 F92 F91 F90 2022"
+   "title_prev": "АКПП оригинал BMW X5 F95 F96 F93 F92 F91 F90 2022",
+   "photo_v": {
+    "0": "251225",
+    "2": "251225",
+    "3": "251225"
+   }
   },
   "26860": {
    "status": "active",
@@ -3130,7 +3174,11 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Фара светодиодная правая оригинал BMW M2 G87 2024"
+   "title_prev": "Фара светодиодная правая оригинал BMW M2 G87 2024",
+   "photo_v": {
+    "5": "251225",
+    "6": "251225"
+   }
   },
   "22233": {
    "status": "active",
@@ -3141,7 +3189,10 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Бампер задний оригинал BMW XM G09 2023 цвет P95"
+   "title_prev": "Бампер задний оригинал BMW XM G09 2023 цвет P95",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "22410": {
    "status": "active",
@@ -3162,7 +3213,11 @@
    "oem": "11122906618",
    "photos": 10,
    "dup": true,
-   "first_feed": "2026-12-05"
+   "first_feed": "2026-12-05",
+   "photo_v": {
+    "2": "251225",
+    "4": "251225"
+   }
   },
   "16891": {
    "status": "active",
@@ -3173,7 +3228,10 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Руль M style оригинал BMW X3 G01 2018"
+   "title_prev": "Руль M style оригинал BMW X3 G01 2018",
+   "photo_v": {
+    "2": "251225"
+   }
   },
   "14222": {
    "status": "active",
@@ -3184,7 +3242,10 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Комплект накладок салона оригинал BMW X5 G05 LCI"
+   "title_prev": "Комплект накладок салона оригинал BMW X5 G05 LCI",
+   "photo_v": {
+    "1": "251225"
+   }
   },
   "21285": {
    "status": "active",
@@ -3194,7 +3255,11 @@
    "oem": "51458088441",
    "photos": 10,
    "dup": true,
-   "first_feed": "2026-12-05"
+   "first_feed": "2026-12-05",
+   "photo_v": {
+    "3": "251225",
+    "7": "251225"
+   }
   },
   "9966": {
    "status": "active",
@@ -3226,7 +3291,11 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Пол багажника оригинал BMW X5 G05 LCI F95 2023"
+   "title_prev": "Пол багажника оригинал BMW X5 G05 LCI F95 2023",
+   "photo_v": {
+    "2": "251225",
+    "6": "251225"
+   }
   },
   "13837": {
    "status": "active",
@@ -3248,7 +3317,11 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Привод задний левый оригинал BMW M2 G87 2024"
+   "title_prev": "Привод задний левый оригинал BMW M2 G87 2024",
+   "photo_v": {
+    "0": "251225",
+    "8": "251225"
+   }
   },
   "21061": {
    "status": "active",
@@ -3259,7 +3332,10 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Панель салона передняя оригинал BMW X3 G01 G02"
+   "title_prev": "Панель салона передняя оригинал BMW X3 G01 G02",
+   "photo_v": {
+    "6": "251225"
+   }
   },
   "16036": {
    "status": "active",
@@ -3270,7 +3346,10 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Плафон подсветки салона передний оригинал BMW G01"
+   "title_prev": "Плафон подсветки салона передний оригинал BMW G01",
+   "photo_v": {
+    "2": "251225"
+   }
   },
   "26372": {
    "status": "active",
@@ -3292,7 +3371,10 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-05",
-   "title_prev": "Торпедо оригинал BMW X7 G07 LCI G05 2023"
+   "title_prev": "Торпедо оригинал BMW X7 G07 LCI G05 2023",
+   "photo_v": {
+    "7": "251225"
+   }
   },
   "18289": {
    "status": "active",
@@ -3348,7 +3430,10 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-06",
-   "title_prev": "Турбина оригинал BMW G05 G06 G16 G12 G11 G32 B58"
+   "title_prev": "Турбина оригинал BMW G05 G06 G16 G12 G11 G32 B58",
+   "photo_v": {
+    "3": "251225"
+   }
   },
   "24236": {
    "status": "active",
@@ -3380,7 +3465,10 @@
    "oem": "51459634828",
    "photos": 9,
    "dup": true,
-   "first_feed": "2026-12-06"
+   "first_feed": "2026-12-06",
+   "photo_v": {
+    "7": "251225"
+   }
   },
   "26930": {
    "status": "active",
@@ -3391,7 +3479,10 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-06",
-   "title_prev": "Привод задний правый оригинал BMW M2 G87 2024"
+   "title_prev": "Привод задний правый оригинал BMW M2 G87 2024",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "16273": {
    "status": "active",
@@ -3458,7 +3549,10 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-06",
-   "title_prev": "Охладитель выхлопных газов оригинал BMW X3 G01 B47"
+   "title_prev": "Охладитель выхлопных газов оригинал BMW X3 G01 B47",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "17040": {
    "status": "active",
@@ -3491,7 +3585,10 @@
    "photos": 6,
    "dup": true,
    "first_feed": "2026-12-06",
-   "title_prev": "Растяжка моторного отсека оригинал BMW M4 G82 LCI"
+   "title_prev": "Растяжка моторного отсека оригинал BMW M4 G82 LCI",
+   "photo_v": {
+    "4": "251225"
+   }
   },
   "23402": {
    "status": "removed",
@@ -3549,7 +3646,10 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-06",
-   "title_prev": "Полка багажника оригинал BMW X4 G02 LCI F98 2023"
+   "title_prev": "Полка багажника оригинал BMW X4 G02 LCI F98 2023",
+   "photo_v": {
+    "6": "251225"
+   }
   },
   "21672": {
    "status": "removed",
@@ -3628,7 +3728,10 @@
    "photos": 6,
    "dup": true,
    "first_feed": "2026-12-06",
-   "title_prev": "АКПП оригинал BMW 330e G20 G21 2019"
+   "title_prev": "АКПП оригинал BMW 330e G20 G21 2019",
+   "photo_v": {
+    "1": "251225"
+   }
   },
   "26987": {
    "status": "active",
@@ -3639,7 +3742,10 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-06",
-   "title_prev": "Карданный вал задний оригинал BMW M2 G87 2024"
+   "title_prev": "Карданный вал задний оригинал BMW M2 G87 2024",
+   "photo_v": {
+    "5": "251225"
+   }
   },
   "16577": {
    "status": "active",
@@ -4793,7 +4899,10 @@
    "title": "Кулак поворотный передний правый BMW X3 G01 LCI",
    "oem": "31216882596",
    "photos": 8,
-   "first_feed": "2026-12-15"
+   "first_feed": "2026-12-15",
+   "photo_v": {
+    "2": "251225"
+   }
   },
   "28504": {
    "status": "sold",
@@ -4902,7 +5011,10 @@
    "title": "Вал приводной задний левый BMW 840d G16 2022",
    "oem": "33208487531",
    "photos": 9,
-   "first_feed": "2026-12-16"
+   "first_feed": "2026-12-16",
+   "photo_v": {
+    "5": "251225"
+   }
   },
   "28585": {
    "status": "active",
@@ -4979,7 +5091,10 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-16",
-   "title_prev": "Коллектор впускной левый оригинал BMW X5 F95 S68"
+   "title_prev": "Коллектор впускной левый оригинал BMW X5 F95 S68",
+   "photo_v": {
+    "7": "251225"
+   }
   },
   "15347": {
    "status": "active",
@@ -5058,7 +5173,10 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-16",
-   "title_prev": "Радиатор наддувочного воздуха оригинал BMW X5 G05"
+   "title_prev": "Радиатор наддувочного воздуха оригинал BMW X5 G05",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "15349": {
    "status": "active",
@@ -5124,7 +5242,10 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-16",
-   "title_prev": "Датчик радиолокационный оригинал BMW 3 серия G20"
+   "title_prev": "Датчик радиолокационный оригинал BMW 3 серия G20",
+   "photo_v": {
+    "4": "251225"
+   }
   },
   "27283": {
    "status": "active",
@@ -5206,7 +5327,10 @@
    "title": "Дисплей проекции лобового стекла BMW 840d G16 F91",
    "oem": "62306845411",
    "photos": 8,
-   "first_feed": "2026-12-17"
+   "first_feed": "2026-12-17",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "28483": {
    "status": "active",
@@ -5269,7 +5393,10 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-17",
-   "title_prev": "Вал приводной передний правый оригинал BMW X3 G01"
+   "title_prev": "Вал приводной передний правый оригинал BMW X3 G01",
+   "photo_v": {
+    "1": "251225"
+   }
   },
   "21773": {
    "status": "active",
@@ -5325,7 +5452,10 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-17",
-   "title_prev": "Проекция на лобовое стекло оригинал BMW X3 F97 LCI"
+   "title_prev": "Проекция на лобовое стекло оригинал BMW X3 F97 LCI",
+   "photo_v": {
+    "1": "251225"
+   }
   },
   "26291": {
    "status": "active",
@@ -5404,7 +5534,10 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-17",
-   "title_prev": "Радар Дистроник ACC передний оригинал BMW X3 G01"
+   "title_prev": "Радар Дистроник ACC передний оригинал BMW X3 G01",
+   "photo_v": {
+    "5": "251225"
+   }
   },
   "16037": {
    "status": "active",
@@ -5656,7 +5789,10 @@
    "photos": 9,
    "replaces": "28498",
    "first_feed": "2026-12-18",
-   "title_prev": "Редуктор оригинал BMW 5 серия G30 G12 G11 G31"
+   "title_prev": "Редуктор оригинал BMW 5 серия G30 G12 G11 G31",
+   "photo_v": {
+    "5": "251225"
+   }
   },
   "16247": {
    "status": "active",
@@ -5728,7 +5864,10 @@
    "photos": 10,
    "replaces": "28645",
    "first_feed": "2026-12-18",
-   "title_prev": "Крыша оригинал BMW X5 F95 LCI G05 2023"
+   "title_prev": "Крыша оригинал BMW X5 F95 LCI G05 2023",
+   "photo_v": {
+    "4": "251225"
+   }
   },
   "13993": {
    "status": "active",
@@ -5813,7 +5952,10 @@
    "photos": 9,
    "replaces": "18524",
    "first_feed": "2026-12-18",
-   "title_prev": "Конденсатор кондиционера оригинал BMW X5 G05 LCI"
+   "title_prev": "Конденсатор кондиционера оригинал BMW X5 G05 LCI",
+   "photo_v": {
+    "6": "251225"
+   }
   },
   "22663": {
    "status": "active",
@@ -5909,7 +6051,10 @@
    "photos": 9,
    "replaces": "28324",
    "first_feed": "2026-12-18",
-   "title_prev": "Патрубок интеркулера левый оригинал BMW G30"
+   "title_prev": "Патрубок интеркулера левый оригинал BMW G30",
+   "photo_v": {
+    "0": "251225"
+   }
   },
   "24378": {
    "status": "active",
@@ -5982,7 +6127,10 @@
    "photos": 7,
    "replaces": "4546",
    "first_feed": "2026-12-18",
-   "title_prev": "Кронштейн двигателя правый оригинал BMW X5 F95 S68"
+   "title_prev": "Кронштейн двигателя правый оригинал BMW X5 F95 S68",
+   "photo_v": {
+    "4": "251225"
+   }
   },
   "1869": {
    "status": "active",
@@ -5994,7 +6142,10 @@
    "photos": 8,
    "replaces": "3698",
    "first_feed": "2026-12-18",
-   "title_prev": "Блок управления ICAM2 оригинал BMW GT G32 G12 G11"
+   "title_prev": "Блок управления ICAM2 оригинал BMW GT G32 G12 G11",
+   "photo_v": {
+    "2": "251225"
+   }
   },
   "19845": {
    "status": "active",
