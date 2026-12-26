@@ -644,9 +644,11 @@ def cmd_photos(args):
             if _photo_ok(dst) or k >= len(urls): continue
             try:
                 data = process_image(http_get(urls[k]), a, k, dup=bool(it.get('dup')))
-                if len(data) >= 1024: open(dst, 'wb').write(data); fixed.append(f'{a}_{k}')
+                if len(data) >= 1024:
+                    open(dst, 'wb').write(data); fixed.append(f'{a}_{k}')
+                    it.setdefault('photo_v', {})[str(k)] = datetime.date.today().strftime('%y%m%d')
             except Exception as e: print('фото не перекачалось', a, k, e)
-    if fixed: print(f'перекачаны пустые фото ({len(fixed)}): ' + ', '.join(fixed))
+    if fixed: print(f'перекачаны пустые фото ({len(fixed)}): ' + ', '.join(fixed)); save_state(st)
     for a, it in st['items'].items():
         if it['status'] not in ('new', 'active') or it.get('photos') or a not in cur: continue
         urls = photos_of(cur[a])[:10]; done = 0
@@ -723,7 +725,9 @@ def cmd_build(args):
         if it['status'] not in ('new', 'active') or a not in cur: continue
         if it.get('feed'): continue          # позиции отдельных файлов (extra_feed.py)
         r = cur[a]
-        if it.get('photos'): urls = [base + f'{a}_{k}.jpg' for k in range(it['photos'])]
+        if it.get('photos'):   # 26.12: перекачанные фото — с меткой версии, иначе Авито не перечитывает ссылку после 1304
+            pv = it.get('photo_v') or {}
+            urls = [base + f'{a}_{k}.jpg' + (f'?v={pv[str(k)]}' if str(k) in pv else '') for k in range(it['photos'])]
         elif allow_raw: urls = photos_of(r)[:10]
         else: stat['ждут обработки фото'] += 1; continue
         rows.append((a, it, r, urls))

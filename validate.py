@@ -73,6 +73,7 @@ def main():
             urls = [u.strip() for u in str(d.get('Ссылки на фото') or '').split('|') if u.strip()]
             if not urls: err.append(f'№{a}: нет фото')
             for u in urls:
+                u = u.split('?', 1)[0]   # 26.12: метка версии ?v=… у перекачанных фото
                 f = os.path.join(ROOT, 'photos', u.rsplit('/', 1)[-1])
                 if '/photos/' in u and not os.path.exists(f): err.append(f'№{a}: нет файла фото {u.rsplit("/", 1)[-1]}'); break
     if len(ids) != len(set(ids)): err.append('повторяющиеся ID объявлений')
