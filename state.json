@@ -9620,6 +9620,145 @@
    "oem": "37105B69E20",
    "photos": 10,
    "first_feed": "2026-12-26"
+  },
+  "28775": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 130000,
+   "title": "Капот BMW X7 G07 LCI 2023 C36",
+   "oem": "41007933467",
+   "photos": 3,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28799": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 110000,
+   "title": "Люк крыши Sky Lounge BMW X7 G07 LCI F95 2023",
+   "oem": "54109448561",
+   "photos": 10,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28814": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 25000,
+   "title": "Шторка люка BMW X6 G06 LCI F98 G02 2023",
+   "oem": "54109852134",
+   "photos": 7,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28815": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 20000,
+   "title": "Дисплей BMW X7 G07 LCI F95 G05 G09 2023",
+   "oem": "62305A589A1",
+   "photos": 8,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28816": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 25000,
+   "title": "Радар FRS BMW X7 G07 LCI G05 G06 G09 2023",
+   "oem": "66315A8A328",
+   "photos": 10,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28824": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 35000,
+   "title": "Подрамник передний BMW X7 G07 LCI F95 G05 F96 G06",
+   "oem": "31106884852",
+   "photos": 8,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28826": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 30000,
+   "title": "Селектор АКПП Хрусталь BMW X7 G07 LCI G06 G05 2023",
+   "oem": "61315A6AEE5",
+   "photos": 8,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28835": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 40000,
+   "title": "Амортизатор подвески задний левый BMW X7 G07 LCI",
+   "oem": "37106869039",
+   "photos": 9,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28838": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 80000,
+   "title": "Панель салона передняя BMW X7 G07 LCI G05 2023",
+   "oem": "51459633583",
+   "photos": 10,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28842": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 35000,
+   "title": "Привод передний левый BMW X7 G07 LCI F95 G05 F96",
+   "oem": "31608486201",
+   "photos": 9,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28852": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 35000,
+   "title": "Привод передний правый BMW X7 G07 LCI G05 G06 2023",
+   "oem": "31608486202",
+   "photos": 10,
+   "dup": true,
+   "repeat": true,
+   "first_feed": "2026-12-26"
+  },
+  "28829": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 45000,
+   "title": "Рейлинги на крышу BMW X7 G07 LCI 2023",
+   "oem": "51135B98AF1",
+   "photos": 9,
+   "first_feed": "2026-12-26"
+  },
+  "28839": {
+   "status": "active",
+   "added": "2026-12-26",
+   "price": 200000,
+   "title": "Фаркоп BMW X7 G07 LCI 2023",
+   "oem": "51125A11E00",
+   "photos": 10,
+   "feed": "farkop"
   }
  },
  "log": [
@@ -9843,6 +9982,7 @@
   "26.12 11:45 Замена снятых позиций: добавлено 4 вместо 13974, 20042, 24327, 25082",
   "26.12 12:34 Цены: №18256 Плафон подсветки салона передний BMW G07: 30000 → 28000",
   "26.12 12:34 Новые поступления Базона по просьбе владельца: добавлено 3 (вне лимитов партии)",
-  "26.12 12:38 Новые поступления: +3 с отличающимися заголовками (Blackline, пневмоамортизатор 2023)"
+  "26.12 12:38 Новые поступления: +3 с отличающимися заголовками (Blackline, пневмоамортизатор 2023)",
+  "26.12 12:54 26.12 владелец: «добавь все новые позиции из поступления» — +11 повторов (тот же номер, свои фото и заголовок), рейлинги, фаркоп"
  ]
 }
