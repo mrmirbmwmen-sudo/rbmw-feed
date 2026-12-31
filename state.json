@@ -2645,7 +2645,7 @@
    "price": 60000,
    "title": "Торпедо оригинал BMW X6 G06 LCI 2023",
    "oem": "51459634918",
-   "photos": 10,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-03",
    "sold": "2026-12-24"
@@ -4897,7 +4897,7 @@
    "price": 60000,
    "title": "Руль M style BMW 840d G16 G30 G31 G32 G11 G12 G05",
    "oem": "32308008186",
-   "photos": 10,
+   "photos": 0,
    "first_feed": "2026-12-15",
    "sold": "2026-12-24"
   },
@@ -4929,7 +4929,7 @@
    "title": "Панель приборов BMW 840d G16 G20 G21 G22 G23 G30",
    "dup": false,
    "oem": "62105A5A9F3",
-   "photos": 10,
+   "photos": 0,
    "replaces": "28298",
    "first_feed": "2026-12-15",
    "sold": "2026-12-24"
@@ -6449,7 +6449,7 @@
    "title": "Блок телематики оригинал BMW X6 G06",
    "dup": true,
    "oem": "84105B32154",
-   "photos": 9,
+   "photos": 0,
    "replaces": "28068",
    "first_feed": "2026-12-18",
    "sold": "2026-12-24"
@@ -7540,7 +7540,7 @@
    "price": 20000,
    "title": "Блок телематики оригинал BMW XM G09 2023",
    "oem": "84105B44BC6",
-   "photos": 7,
+   "photos": 0,
    "dup": true,
    "first_feed": "2026-12-23",
    "sold": "2026-12-24"
