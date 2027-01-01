@@ -1899,7 +1899,7 @@
    "sold": "2026-12-15"
   },
   "28059": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 180000,
    "title": "Двигатель BMW X3 G01 LCI B48 2023",
@@ -1907,7 +1907,9 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Двигатель оригинал BMW X3 G01 LCI B48 2023"
+   "title_prev": "Двигатель оригинал BMW X3 G01 LCI B48 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "22261": {
    "status": "active",
@@ -1921,7 +1923,7 @@
    "title_prev": "Салон Komfort оригинал BMW X6 G06 2023"
   },
   "17985": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 130000,
    "title": "Бампер передний BMW X5 G05 LCI серый",
@@ -1929,10 +1931,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Бампер передний оригинал BMW X5 G05 LCI цвет серый"
+   "title_prev": "Бампер передний оригинал BMW X5 G05 LCI цвет серый",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "13164": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 128000,
    "title": "Рулевая рейка BMW X7 G07 G09 F96",
@@ -1940,10 +1944,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Рулевая рейка оригинал BMW X7 G07 G09 F96"
+   "title_prev": "Рулевая рейка оригинал BMW X7 G07 G09 F96",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "27051": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 450000,
    "title": "Кассета радиаторов BMW M2 G87 2024",
@@ -1951,10 +1957,12 @@
    "photos": 6,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Кассета радиаторов оригинал BMW M2 G87 2024"
+   "title_prev": "Кассета радиаторов оригинал BMW M2 G87 2024",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "27601": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 130000,
    "title": "Капот BMW X7 G07 LCI 2023 475",
@@ -1962,10 +1970,12 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Капот оригинал BMW X7 G07 LCI 2023"
+   "title_prev": "Капот оригинал BMW X7 G07 LCI 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "13940": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 160000,
    "title": "Редуктор заднего моста BMW X5 G05",
@@ -1973,10 +1983,12 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Редуктор заднего моста задний оригинал BMW X5 G05"
+   "title_prev": "Редуктор заднего моста задний оригинал BMW X5 G05",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "12189": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 120000,
    "title": "Фара светодиодная правая BMW M3 G80 G23",
@@ -1984,7 +1996,9 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Фара светодиодная правая оригинал BMW M3 G80 G23"
+   "title_prev": "Фара светодиодная правая оригинал BMW M3 G80 G23",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "26288": {
    "status": "active",
@@ -1998,7 +2012,7 @@
    "title_prev": "Бампер передний M Performance оригинал BMW M5 F90"
   },
   "13840": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 35000,
    "title": "Блок ABS BMW X5 G05 LCI G09 G07 G06 F96",
@@ -2006,7 +2020,9 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Блок ABS оригинал BMW X5 G05 LCI G09 G07 G06 F96"
+   "title_prev": "Блок ABS оригинал BMW X5 G05 LCI G09 G07 G06 F96",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "27330": {
    "status": "sold",
@@ -2032,7 +2048,7 @@
    "title_prev": "Комплект Harman Kardon оригинал BMW X4 G02 LCI F98"
   },
   "22257": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 150000,
    "title": "АКПП BMW X7 G07 LCI G06 2023",
@@ -2040,10 +2056,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "АКПП оригинал BMW X7 G07 LCI G06 2023"
+   "title_prev": "АКПП оригинал BMW X7 G07 LCI G06 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "21872": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 200000,
    "title": "Торпеда BMW X5 F95 LCI 2023",
@@ -2051,10 +2069,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Торпеда оригинал BMW X5 F95 LCI 2023"
+   "title_prev": "Торпеда оригинал BMW X5 F95 LCI 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "26878": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 112000,
    "title": "Руль M Sport BMW M2 G87 G83 G82 G81 G80",
@@ -2062,10 +2082,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Руль M Sport оригинал BMW M2 G87 G83 G82 G81 G80"
+   "title_prev": "Руль M Sport оригинал BMW M2 G87 G83 G82 G81 G80",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "27125": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 70000,
    "title": "Катализатор левый BMW X5 F95 LCI G06 S68",
@@ -2073,7 +2095,9 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Катализатор левый оригинал BMW X5 F95 LCI G06 S68"
+   "title_prev": "Катализатор левый оригинал BMW X5 F95 LCI G06 S68",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "22950": {
    "status": "sold",
@@ -2087,7 +2111,7 @@
    "sold": "2026-12-18"
   },
   "22911": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 60000,
    "title": "Крыло переднее правое BMW M4 G82 475",
@@ -2095,10 +2119,12 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Крыло переднее правое оригинал BMW M4 G82 цвет 475"
+   "title_prev": "Крыло переднее правое оригинал BMW M4 G82 цвет 475",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "26967": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 80000,
    "title": "Глушитель BMW M2 G87 S58 2024",
@@ -2106,7 +2132,9 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Глушитель оригинал BMW M2 G87 S58 2024"
+   "title_prev": "Глушитель оригинал BMW M2 G87 S58 2024",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "7427": {
    "status": "removed",
@@ -2121,7 +2149,7 @@
    "replaced": true
   },
   "20806": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 70000,
    "title": "Турбина BMW X4 G02 G32 G31 G30 G23 B47",
@@ -2129,7 +2157,9 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Турбина оригинал BMW X4 G02 G32 G31 G30 G23 B47"
+   "title_prev": "Турбина оригинал BMW X4 G02 G32 G31 G30 G23 B47",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "14542": {
    "status": "removed",
@@ -2144,7 +2174,7 @@
    "replaced": true
   },
   "17336": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 450000,
    "title": "Передняя панель BMW X5 F95 LCI 2023",
@@ -2152,10 +2182,12 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Передняя панель оригинал BMW X5 F95 LCI 2023"
+   "title_prev": "Передняя панель оригинал BMW X5 F95 LCI 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "25084": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 180000,
    "title": "Бампер задний BMW X5 F95 C4P",
@@ -2163,7 +2195,9 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Бампер задний оригинал BMW X5 F95 цвет C4P серый"
+   "title_prev": "Бампер задний оригинал BMW X5 F95 цвет C4P серый",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "2425": {
    "status": "removed",
@@ -2189,7 +2223,7 @@
    "title_prev": "Акустика Bowers Wilkins оригинал BMW XM G09 2023"
   },
   "26974": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 100000,
    "title": "Крышка багажника BMW M2 G87 475",
@@ -2197,10 +2231,12 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Крышка багажника оригинал BMW M2 G87 цвет 475"
+   "title_prev": "Крышка багажника оригинал BMW M2 G87 цвет 475",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "27054": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 72000,
    "title": "Зеркало боковое левое BMW M2 G87 475",
@@ -2208,10 +2244,12 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Зеркало боковое левое оригинал BMW M2 G87 цвет 475"
+   "title_prev": "Зеркало боковое левое оригинал BMW M2 G87 цвет 475",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "24208": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-02",
    "price": 70000,
    "title": "Поддон двигателя BMW X5 G05 G07 G06 B57",
@@ -2219,7 +2257,9 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-02",
-   "title_prev": "Поддон двигателя оригинал BMW X5 G05 G07 G06 B57"
+   "title_prev": "Поддон двигателя оригинал BMW X5 G05 G07 G06 B57",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 Поколение, отчёт 662418729"
   },
   "24209": {
    "status": "active",
@@ -10653,6 +10693,8 @@
   "31.12 21:33 Добавлено в очередь 1 (в пуле осталось 0)",
   "31.12 21:33 Замена снятых позиций: добавлено 0 вместо ",
   "01.01 09:45 Добавлено в очередь 0 (в пуле осталось 0)",
-  "01.01 09:45 Замена снятых позиций: добавлено 0 вместо "
+  "01.01 09:45 Замена снятых позиций: добавлено 0 вместо ",
+  "01.01 10:03 Добавлено в очередь 0 (в пуле осталось 0)",
+  "01.01 10:03 Замена снятых позиций: добавлено 0 вместо "
  ]
 }
