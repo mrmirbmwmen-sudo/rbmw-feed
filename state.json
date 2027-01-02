@@ -2459,13 +2459,15 @@
    "reason": "Авито: Неправильно заполнен обязательный параметр — Поколение. Отчёт 662684546"
   },
   "28441": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 25000,
    "title": "Карданный вал передний BMW M4 G82 LCI G83 G87 G80",
    "oem": "26208747238",
    "photos": 8,
-   "first_feed": "2026-12-03"
+   "first_feed": "2026-12-03",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "28445": {
    "status": "removed",
@@ -2479,7 +2481,7 @@
    "reason": "Авито: Не заполнен обязательный параметр TransmissionSparePartType / Тип детали трансмиссии."
   },
   "28061": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 500000,
    "title": "Двигатель BMW X7 G07 LCI G06 G05 G70 B58",
@@ -2487,10 +2489,12 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Двигатель оригинал BMW X7 G07 LCI G06 G05 G70 B58"
+   "title_prev": "Двигатель оригинал BMW X7 G07 LCI G06 G05 G70 B58",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "25748": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 230000,
    "title": "Салон Komfort BMW X7 G07 LCI 2023",
@@ -2498,10 +2502,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Салон Komfort оригинал BMW X7 G07 LCI 2023"
+   "title_prev": "Салон Komfort оригинал BMW X7 G07 LCI 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "12190": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 120000,
    "title": "Фара светодиодная левая BMW M3 G80 G82",
@@ -2509,7 +2515,9 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Фара светодиодная левая оригинал BMW M3 G80 G82"
+   "title_prev": "Фара светодиодная левая оригинал BMW M3 G80 G82",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "20360": {
    "status": "active",
@@ -2534,7 +2542,7 @@
    "sold": "2026-12-18"
   },
   "21875": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 192000,
    "title": "Рулевая рейка BMW X5 F95 LCI G09 F96 2023",
@@ -2542,10 +2550,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Рулевая рейка оригинал BMW X5 F95 LCI G09 F96 2023"
+   "title_prev": "Рулевая рейка оригинал BMW X5 F95 LCI G09 F96 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "16311": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 130000,
    "title": "Редуктор заднего моста BMW X7 G07 LCI",
@@ -2553,10 +2563,12 @@
    "photos": 6,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Редуктор заднего моста оригинал BMW X7 G07 LCI"
+   "title_prev": "Редуктор заднего моста оригинал BMW X7 G07 LCI",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "27126": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 70000,
    "title": "Катализатор правый BMW X5 F95 LCI G06 S68",
@@ -2564,7 +2576,9 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Катализатор правый оригинал BMW X5 F95 LCI G06 S68"
+   "title_prev": "Катализатор правый оригинал BMW X5 F95 LCI G06 S68",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "2947": {
    "status": "removed",
@@ -2602,7 +2616,7 @@
    "title_prev": "Комплект Harman Kardon оригинал BMW X6 G06 LCI F96"
   },
   "21621": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 60000,
    "title": "Торпеда BMW X4 G02 LCI F98 G01 F97 2023",
@@ -2610,7 +2624,9 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Торпеда оригинал BMW X4 G02 LCI F98 G01 F97 2023"
+   "title_prev": "Торпеда оригинал BMW X4 G02 LCI F98 G01 F97 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "23452": {
    "status": "active",
@@ -2624,7 +2640,7 @@
    "title_prev": "Акустика Bowers Wilkins оригинал BMW XM G09 G07"
   },
   "26937": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 80000,
    "title": "Крыло переднее левое BMW M2 G87 475",
@@ -2632,10 +2648,12 @@
    "photos": 8,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Крыло переднее левое оригинал BMW M2 G87 цвет 475"
+   "title_prev": "Крыло переднее левое оригинал BMW M2 G87 цвет 475",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "27055": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 72000,
    "title": "Зеркало боковое правое BMW G87 475",
@@ -2643,10 +2661,12 @@
    "photos": 7,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Зеркало боковое правое оригинал BMW G87 цвет 475"
+   "title_prev": "Зеркало боковое правое оригинал BMW G87 цвет 475",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "28064": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 110000,
    "title": "Турбина BMW X5 G05 LCI G06 G70 G23 B58",
@@ -2654,10 +2674,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Турбина оригинал BMW X5 G05 LCI G06 G70 G23 B58"
+   "title_prev": "Турбина оригинал BMW X5 G05 LCI G06 G70 G23 B58",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "18105": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 80000,
    "title": "Бампер задний BMW X4 G02 LCI серый",
@@ -2665,10 +2687,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Бампер задний оригинал BMW X4 G02 LCI цвет серый"
+   "title_prev": "Бампер задний оригинал BMW X4 G02 LCI цвет серый",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "22753": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 65000,
    "title": "Люк крыши BMW X4 G02 LCI F98 2023",
@@ -2676,7 +2700,9 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Люк крыши оригинал BMW X4 G02 LCI F98 2023"
+   "title_prev": "Люк крыши оригинал BMW X4 G02 LCI F98 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "23063": {
    "status": "sold",
@@ -2701,7 +2727,7 @@
    "title_prev": "Дверь боковая задняя правая оригинал BMW G11"
   },
   "16132": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 80000,
    "title": "Турбокомпрессор BMW X3 G01 LCI G23 B58",
@@ -2709,7 +2735,9 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Турбокомпрессор оригинал BMW X3 G01 LCI G23 B58"
+   "title_prev": "Турбокомпрессор оригинал BMW X3 G01 LCI G23 B58",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "28065": {
    "status": "sold",
@@ -2734,14 +2762,16 @@
    "title_prev": "Усилитель звука оригинал BMW X3 G01 LCI 2023"
   },
   "27480": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 80000,
    "title": "Накладки салона декоративные BMW X6 G06 9634829",
    "oem": "51459634829",
    "photos": 10,
    "dup": true,
-   "first_feed": "2026-12-03"
+   "first_feed": "2026-12-03",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "27463": {
    "status": "sold",
@@ -2755,7 +2785,7 @@
    "sold": "2026-12-24"
   },
   "22806": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 45000,
    "title": "Щиток приборов BMW X4 G02 LCI 2023",
@@ -2763,10 +2793,12 @@
    "photos": 9,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Щиток приборов оригинал BMW X4 G02 LCI 2023"
+   "title_prev": "Щиток приборов оригинал BMW X4 G02 LCI 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "22259": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 450000,
    "title": "Салон Individual кожа BMW XM G09 2023",
@@ -2774,10 +2806,12 @@
    "photos": 10,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Салон Individual кожа оригинал BMW XM G09 2023"
+   "title_prev": "Салон Individual кожа оригинал BMW XM G09 2023",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "27353": {
-   "status": "active",
+   "status": "removed",
    "added": "2026-12-03",
    "price": 50000,
    "title": "Защита двигателя передняя BMW M2 G87 S58",
@@ -2785,7 +2819,9 @@
    "photos": 5,
    "dup": true,
    "first_feed": "2026-12-03",
-   "title_prev": "Защита двигателя передняя оригинал BMW M2 G87 S58"
+   "title_prev": "Защита двигателя передняя оригинал BMW M2 G87 S58",
+   "replaced": false,
+   "reason": "Авито: ошибка 1073 — Поколение; отчёт 662963611"
   },
   "13330": {
    "status": "sold",
@@ -10428,8 +10464,6 @@
   }
  },
  "log": [
-  "24.11 09:09 Добавлено в очередь 10 (в пуле осталось 83)",
-  "25.11 09:08 Добавлено в очередь 10 (в пуле осталось 67)",
   "26.11 09:08 Добавлено в очередь 10 (в пуле осталось 55)",
   "27.11 09:08 Добавлено в очередь 10 (в пуле осталось 38)",
   "27.11 17:09 Продано/снято: №22706 Капот BMW X7 G07 LCI 2023 цвет 475 черный сапфир (110000 ₽)",
@@ -10727,6 +10761,8 @@
   "01.01 20:45 Добавлено в очередь 0 (в пуле осталось 0)",
   "01.01 20:45 Замена снятых позиций: добавлено 0 вместо ",
   "01.01 21:03 Добавлено в очередь 0 (в пуле осталось 0)",
-  "01.01 21:03 Замена снятых позиций: добавлено 0 вместо "
+  "01.01 21:03 Замена снятых позиций: добавлено 0 вместо ",
+  "02.01 09:33 Добавлено в очередь 0 (в пуле осталось 0)",
+  "02.01 09:33 Замена снятых позиций: добавлено 0 вместо "
  ]
 }
